@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talvan | Underscored</title>
+<meta name="description" content="Talvan is the software line of Underscored Pty Ltd: support, chat, issue tracking and files in one account, with AI agents that have a name, a job and permissions.">
+<meta name="theme-color" content="#F9EBD6">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://underscored.au/talvan">
+<meta property="og:url" content="https://underscored.au/talvan">
+<meta property="og:title" content="Talvan | Underscored">
+<meta property="og:description" content="Your whole business, one keystroke away. The software line of Underscored Pty Ltd.">
+<meta property="og:image" content="https://underscored.au/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/underscored-favicon-512.png">
+<link rel="preload" href="assets/fonts/Newsreader-72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- Talvan page: screenshots first ---------- */
+.t-hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);--focus:var(--amber);padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(64px,8vw,112px)}
+.t-hero .plate{margin-bottom:clamp(26px,3vw,40px);background:var(--paper)}
+.tv-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(36px,5vw,72px);align-items:center}
+.t-hero h1{max-width:12ch;font-size:clamp(44px,5.6vw,84px);line-height:1.01;letter-spacing:-.028em}
+.t-hero .mech{font-family:var(--display);font-size:clamp(21px,2.1vw,27px);line-height:1.32;letter-spacing:-.008em;margin-top:26px;max-width:32ch;color:var(--cream-dim)}
+.t-hero .cta-row{margin-top:38px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+.t-hero .facts{display:flex;flex-wrap:wrap;gap:6px 0;font-size:13.5px;color:var(--cream-dim);margin-top:30px}
+.t-hero .facts span{padding:0 16px;border-left:1px solid var(--rule-on-ink)}
+.t-hero .facts span:first-child{padding-left:0;border-left:0}
+.ext svg{transform:rotate(-45deg)}
+.btn:hover.ext svg,.btn-link:hover.ext svg{transform:rotate(-45deg) translateX(4px)}
+
+/* photo-board frames for the product screenshots */
+.shot{margin:0;background:var(--paper);padding:10px;box-shadow:0 34px 70px -34px rgba(0,0,0,.7),0 10px 22px -14px rgba(6,5,5,.4)}
+.shot img{display:block;width:100%;height:auto}
+.shot--hero{padding:10px 10px 30px}
+.shot--hero + figcaption{margin-top:14px;font-size:13px;color:var(--cream-dim);max-width:40ch}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,52px) clamp(24px,3.2vw,44px);margin-top:clamp(34px,4vw,52px)}
+.shot-card{display:grid;gap:18px;align-content:start}
+.shot-card .shot{padding:8px;box-shadow:0 24px 44px -28px rgba(6,5,5,.48),0 2px 6px rgba(6,5,5,.1)}
+.shot-meta{display:grid;gap:6px}
+.shot-meta h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,34px);line-height:1.05;letter-spacing:-.014em}
+.shot-meta p{font-size:16px;line-height:1.45;color:var(--body);max-width:34ch}
+
+/* section heads */
+.tv-head{display:grid;gap:16px;max-width:640px}
+.tv-head .lede{margin-top:0}
+
+/* agents */
+.agents{background:var(--ink);color:var(--paper);--focus:var(--amber);padding-top:var(--sec);padding-bottom:var(--sec)}
+.agents .plate{background:var(--paper)}
+.tv-agents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,5vw,72px);align-items:center}
+.tv-agents h2{font-size:clamp(34px,4.4vw,58px);line-height:1.03;letter-spacing:-.022em;max-width:15ch}
+.agents .lede{color:var(--cream-dim);margin-top:18px;max-width:36ch}
+.gate-plate{margin-top:28px;display:grid;gap:8px;justify-items:start;background:var(--amber);color:var(--ink);padding:22px 24px;border:2px solid var(--ink);box-shadow:var(--shadow-amber);max-width:440px}
+.gate-plate b{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.gate-plate strong{font-family:var(--display);font-weight:400;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.012em}
+.gate-plate p{font-size:13.5px;line-height:1.4;max-width:36ch}
+.shot--light{padding:10px}
+
+/* how it fits Underscored */
+.fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(30px,4vw,48px)}
+.fit-col{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:10px;align-content:start}
+.fit-col .fn{font-family:var(--display);font-size:clamp(28px,2.6vw,38px);line-height:1;color:var(--amber-ink);font-variant-numeric:lining-nums}
+.fit-col h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.05;letter-spacing:-.014em}
+.fit-col p{font-size:16px;line-height:1.5;color:var(--body);max-width:30ch}
+.fit-col .here{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fit-col .btn-link{margin-top:4px}
+
+/* close */
+.closing{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);--focus:var(--amber);padding-top:var(--sec);padding-bottom:clamp(104px,13vw,184px)}
+.closing h2{font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.028em;max-width:15ch}
+.closing .lede{color:var(--cream-dim);margin-top:24px;max-width:40ch}
+.closing .cta-row{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.closing .btn{background:var(--paper);color:var(--ink)}
+.closing .btn.btn-amber{background:var(--amber);color:var(--ink)}
+.closing .btn.btn-amber:hover{background:var(--paper);color:var(--ink)}
+.closing .note{font-size:14px;color:var(--cream-dim)}
+.closing .wrap{position:relative;z-index:1}
+.closing-mark{position:absolute;bottom:0;right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));height:min(62vh,520px);width:auto;color:rgba(249,235,214,.08);pointer-events:none}
+
+@media (max-width:1060px){
+  .tv-hero,.tv-agents{grid-template-columns:1fr;gap:38px}
+  .t-hero h1{max-width:14ch}
+  .shot--hero{max-width:460px}
+  .tv-agents .shot{max-width:560px}
+}
+@media (max-width:900px){
+  .shots{grid-template-columns:1fr;gap:34px}
+  .fit-grid{grid-template-columns:1fr;gap:28px}
+  .closing-mark{display:none}
+  .closing{padding-top:92px;padding-bottom:80px}
+  .closing h2{font-size:clamp(34px,9.6vw,46px)}
+  .closing .lede{font-size:18px;margin-top:18px}
+  .closing .cta-row{margin-top:32px}
+}
+@media (max-width:720px){
+  .t-hero{padding-top:44px;padding-bottom:68px}
+  .t-hero h1{font-size:clamp(38px,10.6vw,50px)}
+  .t-hero .mech{font-size:20px;line-height:1.35;margin-top:18px}
+  .t-hero .cta-row{margin-top:30px}
+  .t-hero .facts{gap:6px 16px;margin-top:24px}
+  .t-hero .facts span{border-left:0;padding:0}
+  .shot{padding:8px}
+  .shot--hero{padding:8px 8px 22px;max-width:none}
+  .shots{gap:30px}
+  .shot-meta h3{font-size:26px}
+  .shot-meta p{font-size:15.5px}
+  .tv-agents h2{font-size:clamp(32px,9vw,42px)}
+  .gate-plate{padding:18px 20px}
+}
+</style>
+<link rel="stylesheet" href="assets/texture.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rail" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="u" viewBox="0 0 433 507"><path fill="currentColor" d="M0 0H118V289.5A98.5 98.5 0 0 0 315 289.5V0H433V290.5A216.5 216.5 0 0 1 0 290.5Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Underscored home">
+      <svg viewBox="0 0 433 507" width="22" height="26" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+      <span>Underscored</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/consulting">Consulting</a>
+      <a href="/talvan" aria-current="page">Talvan</a>
+      <a href="/training">Training</a>
+    </nav>
+    <a class="head-cta" href="https://cal.nateterrence.net/">Book a call</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero: the product, up close -->
+<section class="t-hero" aria-labelledby="th-h">
+  <div class="wrap tv-hero">
+    <div class="tv-copy">
+      <div class="plate" aria-hidden="true"></div>
+      <h1 id="th-h">Your whole business, one keystroke&nbsp;away.</h1>
+      <p class="mech">Talvan is the software line of Underscored Pty Ltd: support, chat, tracker and drive in one account.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber ext" href="https://talvan.app"><span>Open talvan.app</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      </div>
+      <p class="facts"><span>Talvan &mdash; a registered business name of Underscored Pty Ltd</span><span>Private beta</span></p>
+    </div>
+    <figure>
+      <div class="shot shot--hero">
+        <img src="assets/talvan/support-agent.webp" width="1200" height="1353" alt="Talvan Support: an AI agent answers a customer and holds a $24 refund for a teammate to approve.">
+      </div>
+      <figcaption>The AI answers. The refund waits for your teammate&rsquo;s approval.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Four products, shown -->
+<section aria-labelledby="products-h">
+  <div class="wrap">
+    <div class="plate" aria-hidden="true"></div>
+    <div class="tv-head">
+      <h2 id="products-h">Four products. One&nbsp;account.</h2>
+      <p class="lede">One login, one bill. Work moves between the products without being copied.</p>
+    </div>
+    <div class="shots">
+
+      <article class="shot-card">
+        <figure class="shot"><img src="assets/talvan/support.webp" width="1440" height="900" loading="lazy" alt="Talvan Support: an inbox of customer conversations, with the AI agent answering and order details beside the thread."></figure>
+        <div class="shot-meta">
+          <h3>Support</h3>
+          <p>An AI agent, live chat, calls and email tickets.</p>
+        </div>
+      </article>
+
+      <article class="shot-card">
+        <figure class="shot"><img src="assets/talvan/chat.webp" width="1440" height="900" loading="lazy" alt="Talvan Chat: the #support-escalations channel with a live Support conversation card in the thread."></figure>
+        <div class="shot-meta">
+          <h3>Chat</h3>
+          <p>Channels, threads and huddles, with live cases in the room.</p>
+        </div>
+      </article>
+
+      <article class="shot-card">
+        <figure class="shot"><img src="assets/talvan/tracker.webp" width="1440" height="900" loading="lazy" alt="Talvan Tracker: issues grouped by status, with the number of customers waiting on each."></figure>
+        <div class="shot-meta">
+          <h3>Tracker</h3>
+          <p>Issues, projects and a timeline. Customers stay attached.</p>
+        </div>
+      </article>
+
+      <article class="shot-card">
+        <figure class="shot"><img src="assets/talvan/drive.webp" width="1440" height="900" loading="lazy" alt="Talvan Drive: team folders and files in one list, with owners and modified times."></figure>
+        <div class="shot-meta">
+          <h3>Drive</h3>
+          <p>Team files next to the work, with share links you control.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. Agents and permissions, shown -->
+<section class="agents" aria-labelledby="agents-h">
+  <div class="wrap tv-agents">
+    <div>
+      <div class="plate" aria-hidden="true"></div>
+      <h2 id="agents-h">Agents with a name, a job and&nbsp;permissions.</h2>
+      <p class="lede">You give it access and a job to do. It stops and asks before anything that costs money.</p>
+      <div class="gate-plate">
+        <b>Stops and asks</b>
+        <strong>Refunds and cancellations wait for a teammate.</strong>
+        <p>Set each action to run straight away, ask the customer, or wait for your team.</p>
+      </div>
+    </div>
+    <figure class="shot shot--light">
+      <img src="assets/talvan/actions.webp" width="1000" height="883" loading="lazy" alt="Talvan agent actions settings: each action is set to run straight away, ask the customer, or wait for a teammate's approval.">
+    </figure>
+  </div>
+</section>
+
+<!-- 4. How Talvan fits Underscored -->
+<section id="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="plate" aria-hidden="true"></div>
+    <h2 id="fit-h">One company. Three lines.</h2>
+    <p class="lede" style="margin-top:20px">Underscored Pty Ltd is the parent company. Consulting, Talvan and Training are its three practices.</p>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <span class="fn" aria-hidden="true">01</span>
+        <h3>Consulting</h3>
+        <p>Map the work. Delete what should not exist. Automate what is left.</p>
+        <a class="btn-link" href="/consulting"><span>See consulting</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      </div>
+      <div class="fit-col">
+        <span class="fn" aria-hidden="true">02</span>
+        <h3>Talvan</h3>
+        <p>The software that runs what is left.</p>
+        <span class="here">This page</span>
+      </div>
+      <div class="fit-col">
+        <span class="fn" aria-hidden="true">03</span>
+        <h3>Training</h3>
+        <p>Teach your team to run it, or set up their own agents.</p>
+        <a class="btn-link" href="/training"><span>See the workshops</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Close -->
+<section class="closing" aria-labelledby="tclose-h">
+  <div class="wrap">
+    <h2 id="tclose-h">See Talvan at talvan.app.</h2>
+    <p class="lede">Early access is open on the Talvan site. Talvan is a registered business name of Underscored Pty Ltd.</p>
+    <div class="cta-row">
+      <a class="btn btn-amber ext" href="https://talvan.app"><span>Open talvan.app</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      <a class="btn-link" href="https://cal.nateterrence.net/" style="color:var(--paper)"><span>Book a 30-minute call</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+    </div>
+  </div>
+  <svg class="closing-mark" viewBox="0 0 433 507" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <img src="assets/underscored-lockup-cream.png" alt="Underscored" width="149" height="160" loading="lazy">
+    <div class="foot-meta">
+      <p><b>Underscored Pty Ltd</b><br>ACN 704 764 018 &middot; ABN 56 704 764 018<br>Queensland, Australia</p>
+      <p>Talvan is the software line of Underscored Pty Ltd.</p>
+      <p>Talvan is a registered business name of Underscored Pty Ltd.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

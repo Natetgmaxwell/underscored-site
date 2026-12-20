@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underscored | Take the admin out of your business</title>
+<meta name="description" content="Underscored finds the steps that waste your team's time, deletes them, and automates only what is left. Consulting, software and training for corporate teams.">
+<meta name="theme-color" content="#060505">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://underscored.au/">
+<meta property="og:url" content="https://underscored.au/">
+<meta property="og:title" content="Underscored | Take the admin out of your business">
+<meta property="og:description" content="Question first. Automate last. Corporate workflow consulting, Talvan software and hands-on training.">
+<meta property="og:image" content="https://underscored.au/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/underscored-favicon-512.png">
+<link rel="preload" href="assets/fonts/Newsreader-72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ============================================================
+   The home deck: six slides, mostly picture and three bullets
+   ============================================================ */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y proximity}
+}
+.slide{position:relative;min-height:calc(100svh - 76px);display:grid;align-items:center;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);scroll-padding-top:76px;scroll-snap-align:start;overflow:hidden}
+.slide .wrap{position:relative;z-index:1}
+.slide-ink{background:var(--ink);color:var(--paper);--focus:var(--amber)}
+.slide-ink .lede,.slide-ink .bullet{color:var(--cream-dim)}
+.slide-tint{background:var(--paper-2)}
+.slide h2{font-size:clamp(38px,5.6vw,82px);line-height:1.02;letter-spacing:-.028em;max-width:17ch}
+.slide .eyebrow{font-family:var(--display);font-size:clamp(20px,1.8vw,26px);line-height:1.3;color:var(--body);margin-bottom:18px}
+.slide-ink .eyebrow{color:var(--amber)}
+.slide .lede{margin-top:22px;max-width:42ch}
+
+.bullets{margin-top:clamp(26px,3vw,40px);display:grid;gap:14px;max-width:520px}
+.bullet{position:relative;padding-left:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.4;color:var(--body)}
+.bullet::before{content:"";position:absolute;left:0;top:.52em;width:10px;height:10px;background:var(--amber);box-shadow:0 0 0 1.5px var(--ink)}
+.slide-ink .bullet::before{box-shadow:0 0 0 1.5px var(--paper)}
+.cta-row{margin-top:clamp(32px,4vw,52px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.slide-ink .btn-link{color:var(--paper)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 0;font-size:13px;color:var(--muted);margin-top:30px}
+.facts span{padding:0 14px;border-left:1px solid var(--rule)}
+.facts span:first-child{padding-left:0;border-left:0}
+.slide-ink .facts{color:var(--cream-dim)}
+.slide-ink .facts span{border-left-color:var(--rule-on-ink)}
+
+/* slide 1: hero */
+.hero-col{max-width:760px}
+.hero h1{font-size:clamp(46px,6.6vw,100px);line-height:.99;letter-spacing:-.032em}
+.hero .mech{font-family:var(--display);font-size:clamp(22px,2.3vw,30px);line-height:1.3;margin-top:26px;max-width:28ch;color:var(--cream-dim)}
+.hero-art{position:absolute;bottom:0;right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));width:min(42vw,500px);height:auto;color:var(--paper);pointer-events:none;z-index:0}
+.hero-art .wk{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;opacity:.32}
+.hero-art .wk-gap{fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:square}
+.hero-art .wk-underline{fill:var(--amber)}
+.hero-art .wk-u{fill:currentColor}
+.hero-art .wk-node{fill:currentColor;opacity:.5}
+@media (prefers-reduced-motion:no-preference){
+  .hero-art .wk,.hero-art .wk-gap{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.3s var(--ease) forwards}
+  .hero-art .wk:nth-of-type(2n){animation-delay:.12s}
+  .hero-art .wk-gap{animation-delay:.5s}
+  .hero-art .wk-u{opacity:0;animation:rise .9s var(--ease) .55s forwards}
+  .hero-art .wk-underline{transform-origin:0 50%;animation:rule 1s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* slide 2: the numbers */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(36px,4vw,56px)}
+.stat{border-top:2px solid var(--ink);padding-top:20px}
+.stat .big{font-family:var(--display);font-size:clamp(60px,8vw,128px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.stat .cap{margin-top:12px;font-size:clamp(15px,1.2vw,17px);line-height:1.4;color:var(--body);max-width:22ch}
+.src{margin-top:clamp(26px,3vw,40px);font-size:12.5px;line-height:1.5;color:var(--muted);max-width:66ch}
+.src a{color:var(--ink)}
+
+/* metro line: the five steps (slide 3) and the four stations (slide 5) */
+.metro{margin-top:clamp(40px,5vw,72px);position:relative}
+.metro-track{position:relative;display:grid;grid-template-columns:repeat(var(--st,5),minmax(0,1fr));align-items:start}
+.metro-track::before{content:"";position:absolute;left:calc(100% / var(--st,5) / 2);right:calc(100% / var(--st,5) / 2);top:19px;height:8px;background:currentColor;opacity:.95}
+.station{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;gap:10px;padding:0 6px}
+.station .dot{width:46px;height:46px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:22px;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.slide-ink .station .dot{background:var(--ink);border-color:var(--paper);color:var(--paper)}
+.station.is-last .dot{background:var(--amber);border-color:var(--ink);color:var(--ink)}
+.slide-ink .station.is-last .dot{border-color:var(--amber);background:var(--amber);color:var(--ink)}
+.station .name{font-family:var(--display);font-size:clamp(20px,2vw,28px);line-height:1.1;letter-spacing:-.012em}
+.slide-ink .station .name{color:var(--paper)}
+.station .sub{font-size:14px;line-height:1.35;color:var(--body);max-width:16ch}
+.slide-ink .station .sub{color:var(--cream-dim)}
+.station .tag{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:4px 8px 3px}
+.metro-note{margin-top:26px;font-size:13px;color:var(--muted)}
+.metro-note .btn-link{margin-left:12px}
+.slide-ink .metro-note{color:var(--cream-dim)}
+
+/* slide 4: three tracks as three metro lines */
+.lines{margin-top:clamp(32px,4vw,56px);display:grid;gap:0}
+.line-row{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(18px,2.2vw,28px) 0;border-top:1px solid var(--rule);text-decoration:none;transition:background-color .2s var(--ease)}
+.line-row:last-child{border-bottom:1px solid var(--rule)}
+.line-row:hover .line-name{color:var(--amber-ink)}
+.line-meta{display:grid;gap:6px;justify-items:start}
+.line-badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.line-badge i{display:inline-block;flex:none;width:24px;height:6px;background:var(--amber)}
+.line-badge--ink i{background:var(--ink)}
+.line-badge--dash i{height:4px;align-self:center;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px)}
+.line-name{font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1.02;letter-spacing:-.018em;transition:color .2s var(--ease)}
+.line-job{font-size:15px;line-height:1.4;color:var(--body);max-width:28ch}
+.line-go{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.line-go svg{width:18px;height:12px;transition:transform .35s var(--ease)}
+.line-row:hover .line-go svg{transform:translateX(4px)}
+.mrail{position:relative;display:grid;grid-template-columns:repeat(var(--st,4),minmax(0,1fr));align-items:start;padding-top:22px}
+.mrail::before{content:"";position:absolute;left:calc(100% / var(--st,4) / 2);right:calc(100% / var(--st,4) / 2);top:30px;height:12px}
+.mrail--amber::before{background:var(--amber)}
+.mrail--ink::before{background:var(--ink)}
+.mrail--dash::before{background:repeating-linear-gradient(90deg,var(--ink) 0 22px,transparent 22px 34px)}
+.mrail .stop{position:relative;display:grid;justify-items:center;gap:10px;text-align:center}
+.mrail .stop i{width:28px;height:28px;border-radius:50%;background:var(--paper);border:5px solid var(--ink);display:block}
+.mrail--amber .stop:last-child i{background:var(--amber)}
+.mrail .stop span{font-size:14px;line-height:1.25;font-weight:600}
+
+/* slide 5: the gate callout */
+.gate{margin-top:clamp(32px,4vw,48px);display:inline-grid;gap:6px;justify-items:start;background:var(--amber);color:var(--ink);padding:20px 26px;border:2px solid var(--ink);box-shadow:var(--shadow-amber);max-width:520px}
+.gate b{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.gate span{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.012em}
+
+/* slides 1 and 6 close bookend */
+.closing{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);--focus:var(--amber);padding-bottom:clamp(96px,12vw,168px)}
+.closing h2{font-size:clamp(42px,6.2vw,88px);line-height:1.01;letter-spacing:-.03em;max-width:15ch}
+.closing .lede{color:var(--cream-dim);margin-top:24px;max-width:38ch}
+.closing .cta-row{margin-top:40px}
+.closing .note{font-size:14px;color:var(--cream-dim)}
+.closing-mark{position:absolute;bottom:0;right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));height:min(62vh,520px);width:auto;color:rgba(249,235,214,.08);pointer-events:none}
+
+/* deck dots: fixed on the right, links work without JS */
+.deck-nav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:55;display:grid;gap:14px;justify-items:center}
+.deck-nav a{display:grid;place-items:center;width:22px;height:22px;text-decoration:none}
+.deck-nav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.45;transition:transform .25s var(--ease),opacity .25s var(--ease),background-color .25s var(--ease)}
+.deck-nav a:hover::before{opacity:1;transform:scale(1.25)}
+.deck-nav a.is-active::before{background:var(--amber);opacity:1;transform:scale(1.5)}
+
+
+/* slide 4 fits one screen at desktop */
+#s4{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
+#s4 h2{font-size:clamp(36px,4.8vw,68px)}
+#s4 .lines{margin-top:clamp(22px,3vw,36px)}
+#s4 .line-row{padding:clamp(12px,1.6vw,20px) 0}
+#s4 .line-name{font-size:clamp(24px,2.2vw,32px)}
+@media (max-width:1060px){
+  .hero-art{width:min(38vw,380px)}
+  .line-row{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:900px){
+  .slide{min-height:0;padding-top:clamp(44px,7vw,64px);padding-bottom:clamp(44px,7vw,64px)}
+  .hero{display:block;padding-bottom:clamp(48px,7vw,72px)}
+  .hero-art{position:static;display:block;width:min(100%,420px);margin-top:40px}
+  .deck-nav{display:none}
+  .stats{grid-template-columns:1fr}
+  .stat{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:18px}
+  .stat .big{font-size:clamp(56px,15vw,84px)}
+  .stat .cap{margin-top:0;max-width:28ch}
+  .metro-track{grid-template-columns:1fr;gap:28px}
+  .metro-track::before{display:none}
+  .station{position:relative;grid-template-columns:44px 1fr;justify-items:start;text-align:left;column-gap:18px;row-gap:3px;padding:0}
+  .station .dot{position:relative;z-index:2}
+  .station .name,.station .sub,.station .tag{position:relative;z-index:1}
+  .station::before{content:"";position:absolute;left:18px;top:22px;bottom:-50px;width:8px;background:currentColor;z-index:0}
+  .station:last-child::before{display:none}
+  .station .dot{grid-row:1 / span 2}
+  .station .name{grid-column:2}
+  .station .sub{grid-column:2;max-width:34ch}
+  .station .tag{grid-column:2;justify-self:start}
+}
+@media (max-width:640px){
+  .closing-mark{display:none}
+  .closing{padding-bottom:var(--sec)}
+  .stats{gap:14px}
+  .mrail .stop span{font-size:12px}
+  .mrail{padding-top:18px}
+  .mrail::before{top:29px;height:8px}
+  .mrail .stop i{width:22px;height:22px;border-width:4px}
+}
+
+/* ---------- refined mobile layout ---------- */
+@media (max-width:720px){
+  .slide{padding-top:84px;padding-bottom:84px}
+  .hero{padding-top:40px;padding-bottom:72px}
+  .hero-art{margin-top:44px}
+  .slide h2{font-size:clamp(34px,9.6vw,46px);line-height:1.04}
+  .hero h1{font-size:clamp(42px,11.8vw,58px);line-height:1.01}
+  .hero .mech{font-size:20px;line-height:1.35;margin-top:20px}
+  .hero .cta-row{margin-top:34px}
+  .hero .facts{margin-top:30px;gap:4px}
+  .facts{display:grid;gap:4px}
+  .facts span{border-left:0;padding:0}
+  /* numbers */
+  .stats{gap:0;margin-top:34px}
+  .stat{grid-template-columns:112px 1fr;align-items:center;gap:12px;padding:28px 0;border-top-width:1px}
+  .stat:first-child{border-top:2px solid var(--ink);padding-top:20px}
+  .stat .big{font-size:clamp(50px,13vw,64px)}
+  .stat .cap{margin-top:0;font-size:15px;line-height:1.5}
+  .src{margin-top:30px}
+  /* five-step line */
+  .metro{margin-top:44px}
+  .metro-track{gap:28px}
+  .station{grid-template-columns:44px 1fr;column-gap:18px;row-gap:3px}
+  .station .dot{width:44px;height:44px;font-size:20px;grid-row:1 / span 3}
+  .station .name{font-size:22px}
+  .station .sub,.station .tag{grid-column:2}
+  .station .sub{font-size:15px;margin-top:3px}
+  .metro-note{margin-top:34px;font-size:13.5px;line-height:1.6}
+  .metro-note .btn-link{display:flex;margin-left:0;margin-top:14px;width:max-content;font-size:11.5px}
+  /* three lines */
+  .lines{margin-top:40px}
+  .line-row{padding:34px 0;row-gap:20px}
+  .line-meta{gap:8px}
+  .line-job{display:none}
+  .line-go{margin-top:8px}
+  .line-badge{font-size:10px;letter-spacing:.12em}
+  .line-name{font-size:clamp(26px,7.4vw,32px)}
+  .line-job{font-size:15.5px;line-height:1.45}
+  .line-go{margin-top:6px}
+  .mrail{padding-top:22px}
+  .mrail::before{top:29px;height:8px}
+  .stop span{font-size:12px;line-height:1.3}
+  .gate{margin-top:36px;padding:20px 22px}
+  .gate strong{font-size:24px}
+  /* close */
+  .closing{padding-top:92px;padding-bottom:76px}
+  .closing h2{font-size:clamp(34px,9.6vw,46px)}
+  .closing .lede{font-size:18px;margin-top:18px}
+  .closing .cta-row{margin-top:32px}
+  .closing .btn-link{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="assets/texture.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="u" viewBox="0 0 433 507"><path fill="currentColor" d="M0 0H118V289.5A98.5 98.5 0 0 0 315 289.5V0H433V290.5A216.5 216.5 0 0 1 0 290.5Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Underscored home">
+      <svg viewBox="0 0 433 507" width="22" height="26" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+      <span>Underscored</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/consulting">Consulting</a>
+      <a href="/talvan">Talvan</a>
+      <a href="/training">Training</a>
+    </nav>
+    <a class="head-cta" href="https://cal.nateterrence.net/">Book a call</a>
+  </div>
+</header>
+
+<nav class="deck-nav" aria-label="Slides">
+  <a href="#s1" aria-label="Slide 1: Take the admin out of your business"></a>
+  <a href="#s2" aria-label="Slide 2: The numbers"></a>
+  <a href="#s3" aria-label="Slide 3: Five steps"></a>
+  <a href="#s4" aria-label="Slide 4: Three metro lines"></a>
+  <a href="#s5" aria-label="Slide 5: How we work"></a>
+  <a href="#s6" aria-label="Slide 6: Book a call"></a>
+</nav>
+
+<main id="main">
+
+<!-- SLIDE 1 — the pitch -->
+<section class="slide slide-ink hero" id="s1" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-col">
+      <h1 id="hero-h">Take the admin out of your business.</h1>
+      <p class="mech">Delete the steps. Automate what is left.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber" href="https://cal.nateterrence.net/"><span>Book a 30-minute call</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+        <a class="btn-link" href="#s3"><span>See the five steps</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      </div>
+      <p class="facts"><span>Underscored Pty Ltd</span><span>ABN 56 704 764 018</span><span>Queensland, Australia</span></p>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 460 420" role="img" aria-labelledby="art-title art-desc">
+    <title id="art-title">The workflow, reduced to what matters</title>
+    <desc id="art-desc">Rows of steps with some removed, an amber underscore, and the Underscored U standing on it.</desc>
+    <g>
+      <circle class="wk-node" cx="3" cy="14" r="3"/><line class="wk" x1="16" y1="14" x2="330" y2="14"/>
+      <circle class="wk-node" cx="3" cy="46" r="3"/><line class="wk" x1="16" y1="46" x2="180" y2="46"/><line class="wk-gap" x1="198" y1="46" x2="230" y2="46"/><line class="wk" x1="240" y1="46" x2="280" y2="46"/>
+      <circle class="wk-node" cx="3" cy="78" r="3"/><line class="wk" x1="16" y1="78" x2="390" y2="78"/>
+      <circle class="wk-node" cx="3" cy="110" r="3"/><line class="wk" x1="16" y1="110" x2="300" y2="110"/>
+      <circle class="wk-node" cx="3" cy="142" r="3"/><line class="wk" x1="16" y1="142" x2="120" y2="142"/><line class="wk-gap" x1="138" y1="142" x2="170" y2="142"/><line class="wk" x1="180" y1="142" x2="250" y2="142"/>
+      <circle class="wk-node" cx="3" cy="174" r="3"/><line class="wk" x1="16" y1="174" x2="350" y2="174"/>
+      <circle class="wk-node" cx="3" cy="206" r="3"/><line class="wk" x1="16" y1="206" x2="90" y2="206"/><line class="wk-gap" x1="108" y1="206" x2="140" y2="206"/><line class="wk" x1="150" y1="206" x2="210" y2="206"/>
+      <circle class="wk-node" cx="3" cy="238" r="3"/><line class="wk" x1="16" y1="238" x2="270" y2="238"/>
+    </g>
+    <rect class="wk-underline" x="0" y="396" width="460" height="10"/>
+    <use class="wk-u" href="#u" x="318" y="258" width="118" height="138"/>
+  </svg>
+</section>
+
+<!-- SLIDE 2 — the numbers -->
+<section class="slide" id="s2" aria-labelledby="s2-h">
+  <div class="wrap">
+    <h2 id="s2-h">Automation moved the work. It did not remove&nbsp;it.</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">43 h</div>
+        <p class="cap">a week, finance and accounting staff reading agent output</p>
+      </div>
+      <div class="stat">
+        <div class="big">22%</div>
+        <p class="cap">of AI sessions spent checking the agent</p>
+      </div>
+      <div class="stat">
+        <div class="big">~80%</div>
+        <p class="cap">of a session waiting for a person</p>
+      </div>
+    </div>
+    <p class="src">Source: <a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a>, The Anthropic Institute, October 2026. A software firm, not a services business: the pattern carries over, the numbers do not.</p>
+  </div>
+</section>
+
+<!-- SLIDE 3 — the idea as a five-stop line -->
+<section class="slide slide-ink" id="s3" aria-labelledby="s3-h">
+  <div class="wrap">
+    <h2 id="s3-h">Question first. Automate&nbsp;last.</h2>
+    <div class="metro" role="list" aria-label="The five steps, in order">
+      <div class="metro-track" style="--st:5">
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">1</span><span class="name">Question</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">2</span><span class="name">Delete</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">3</span><span class="name">Simplify</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">4</span><span class="name">Accelerate</span></div>
+        <div class="station is-last" role="listitem"><span class="dot" aria-hidden="true">5</span><span class="name">Automate</span><span class="tag">Last</span></div>
+      </div>
+    </div>
+    <p class="metro-note">Elon Musk's five-step method, as reported by Walter Isaacson. <a class="btn-link" href="/consulting#method"><span>See one job through the five steps</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a></p>
+  </div>
+</section>
+
+<!-- SLIDE 4 — three practices, three metro lines -->
+<section class="slide slide-tint" id="s4" aria-labelledby="s4-h">
+  <div class="wrap">
+    <h2 id="s4-h">Three lines. One destination.</h2>
+    <div class="lines">
+
+      <a class="line-row" href="/consulting">
+        <div class="line-meta">
+          <span class="line-badge"><i aria-hidden="true"></i>Line 01 &mdash; Consulting</span>
+          <span class="line-name">Cut the work.</span>
+          <span class="line-job">Then automate what is left.</span>
+          <span class="line-go">See consulting <svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></span>
+        </div>
+        <div class="mrail mrail--amber" style="--st:5" aria-hidden="true">
+          <div class="stop"><i></i><span>Question</span></div>
+          <div class="stop"><i></i><span>Delete</span></div>
+          <div class="stop"><i></i><span>Simplify</span></div>
+          <div class="stop"><i></i><span>Accelerate</span></div>
+          <div class="stop"><i></i><span>Automate</span></div>
+        </div>
+      </a>
+
+      <a class="line-row" href="/talvan">
+        <div class="line-meta">
+          <span class="line-badge line-badge--ink"><i aria-hidden="true"></i>Line 02 &mdash; Talvan</span>
+          <span class="line-name">One keystroke.</span>
+          <span class="line-job">Your whole business, one account.</span>
+          <span class="line-go">See Talvan <svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></span>
+        </div>
+        <div class="mrail mrail--ink" style="--st:4" aria-hidden="true">
+          <div class="stop"><i></i><span>Support</span></div>
+          <div class="stop"><i></i><span>Chat</span></div>
+          <div class="stop"><i></i><span>Tracker</span></div>
+          <div class="stop"><i></i><span>Drive</span></div>
+        </div>
+      </a>
+
+      <a class="line-row" href="/training">
+        <div class="line-meta">
+          <span class="line-badge line-badge--dash"><i aria-hidden="true"></i>Line 03 &mdash; Training</span>
+          <span class="line-name">Your team runs it.</span>
+          <span class="line-job">Hands-on, on your own workflow.</span>
+          <span class="line-go">See the workshops <svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></span>
+        </div>
+        <div class="mrail mrail--dash" style="--st:4" aria-hidden="true">
+          <div class="stop"><i></i><span>One workflow</span></div>
+          <div class="stop"><i></i><span>Map it</span></div>
+          <div class="stop"><i></i><span>Build it</span></div>
+          <div class="stop"><i></i><span>Hand it over</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5 — how we work as four stations -->
+<section class="slide" id="s5" aria-labelledby="s5-h">
+  <div class="wrap">
+    <h2 id="s5-h">Four stations. In this&nbsp;order.</h2>
+    <div class="metro" role="list" aria-label="How we work, four stations">
+      <div class="metro-track" style="--st:4">
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">1</span><span class="name">Map</span><span class="sub">One workflow, written down</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">2</span><span class="name">Question and delete</span><span class="sub">No owner, no step</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">3</span><span class="name">Simplify and accelerate</span><span class="sub">Merge checks, cut waits</span></div>
+        <div class="station" role="listitem"><span class="dot" aria-hidden="true">4</span><span class="name">Automate and hand over</span><span class="sub">Predictable steps only</span></div>
+      </div>
+    </div>
+    <div class="gate">
+      <b>Interchange &mdash; stops and asks</b>
+      <span>Your team makes the call.</span>
+    </div>
+    <p class="metro-note"><a class="btn-link" href="/consulting#method"><span>See how we work</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a></p>
+  </div>
+</section>
+
+<!-- SLIDE 6 — the ask -->
+<section class="slide closing" id="s6" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Bring one workflow that costs your team&nbsp;time.</h2>
+    <p class="lede">30 minutes. No cost. You keep the map.</p>
+    <div class="cta-row">
+      <a class="btn btn-amber" href="https://cal.nateterrence.net/"><span>Book a 30-minute call</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      <p class="note">Queensland, Australia. The work is remote.</p>
+    </div>
+  </div>
+  <svg class="closing-mark" viewBox="0 0 433 507" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <img src="assets/underscored-lockup-cream.png" alt="Underscored" width="149" height="160" loading="lazy">
+    <div class="foot-meta">
+      <p><b>Underscored Pty Ltd</b><br>ACN 704 764 018 &middot; ABN 56 704 764 018<br>Queensland, Australia</p>
+      <p>Corporate workflow consulting, Talvan software and technical training.</p>
+      <p>Talvan is a registered business name of Underscored Pty Ltd.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/slides.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Underscored Pty Ltd","url":"https://underscored.au","taxID":"56 704 764 018","address":{"@type":"PostalAddress","addressRegion":"QLD","addressCountry":"AU"},"brand":{"@type":"Brand","name":"Talvan","url":"https://talvan.app"}}
+</script>
+</body>
+</html>

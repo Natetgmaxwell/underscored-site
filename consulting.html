@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulting | Underscored</title>
+<meta name="description" content="Stop paying for work that should not exist. Watch one workflow move through five steps as you scroll: question, delete, simplify, accelerate, and only then automate.">
+<meta name="theme-color" content="#F9EBD6">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://underscored.au/consulting">
+<meta property="og:url" content="https://underscored.au/consulting">
+<meta property="og:title" content="Consulting | Underscored">
+<meta property="og:description" content="Five steps, in order. Scroll to watch one workflow go through them.">
+<meta property="og:image" content="https://underscored.au/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/underscored-favicon-512.png">
+<link rel="preload" href="assets/fonts/Newsreader-72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ============================================================
+   Consulting — scroll-driven process. The screen stays put
+   while the steps move past it. No pan. Just scroll and watch.
+   ============================================================ */
+.lede{font-size:clamp(18px,1.5vw,21px)}
+
+/* hero */
+.c-hero{position:relative;overflow:hidden;min-height:calc(100svh - 76px);display:flex;align-items:center;background:var(--ink);color:var(--paper);--focus:var(--amber);padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(72px,9vw,120px)}
+.c-hero h1{font-size:clamp(46px,6.4vw,96px);line-height:1;letter-spacing:-.032em;max-width:14ch}
+.c-hero .mech{font-family:var(--display);font-size:clamp(22px,2.3vw,30px);line-height:1.3;margin-top:26px;max-width:26ch;color:var(--cream-dim)}
+.c-hero .cta-row{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.c-hero .btn-link{color:var(--paper)}
+.c-hero .cue{position:absolute;left:var(--pad);bottom:26px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.c-hero .cue i{display:block;width:1px;height:36px;background:var(--amber);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
+.c-hero-mark{position:absolute;bottom:0;right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));height:min(58vh,480px);width:auto;color:rgba(249,235,214,.07);pointer-events:none}
+.c-hero-rule{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--amber)}
+
+/* ---------- the scrolly layout: sticky screen + moving story ---------- */
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:start;max-width:calc(var(--maxw) + 2 * var(--pad));margin-left:auto;margin-right:auto;padding:clamp(48px,6vw,80px) var(--pad)}
+.scrolly-sticky{position:sticky;top:96px;height:calc(100svh - 128px);display:grid;align-items:center;align-content:center}
+.stage-card{position:relative;background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow-card);padding:clamp(22px,2.6vw,38px)}
+.stage-tint .stage-card{background:var(--paper)}
+.stage-tint{background:var(--paper-2)}
+.stage-kicker{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-ink)}
+.stage-say{margin-top:18px;font-family:var(--display);font-size:clamp(20px,2vw,28px);line-height:1.2;letter-spacing:-.012em;min-height:2.4em}
+.stage-foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:12px;color:var(--muted)}
+.stage-foot .count{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+
+.scrolly-steps{display:grid}
+.step-panel{min-height:74vh;display:grid;align-content:center;gap:10px;padding:clamp(20px,3vw,40px) 0;transition:opacity .45s var(--ease)}
+html.js .step-panel{opacity:.28}
+html.js .step-panel.is-active{opacity:1}
+.step-panel .pn{font-family:var(--display);font-size:clamp(28px,2.6vw,40px);line-height:1;color:var(--amber-ink);font-variant-numeric:lining-nums}
+.step-panel h2{font-size:clamp(30px,3.4vw,48px);line-height:1.02;letter-spacing:-.022em}
+.step-panel p{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--body);max-width:34ch}
+.step-panel .hint{margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* the five-stop line */
+.mline{margin-top:26px}
+.mrow{--dot:44px;--line-h:8px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mrow::before{content:"";position:absolute;left:10%;right:10%;top:19px;height:8px;background:rgba(6,5,5,.14)}
+.mfill{position:absolute;left:10%;top:calc(var(--dot) / 2 - var(--line-h) / 2);height:var(--line-h);width:calc(var(--p,4) * 20%);background:var(--ink);transition:width .55s var(--ease)}
+.mrow.is-js{display:block;height:var(--ml-h,64px)}
+.mrow.is-js::before{left:var(--line-x,0px);right:auto;width:var(--line-w,0px);top:calc(var(--line-y,22px) - var(--line-h) / 2)}
+.mrow.is-js .mfill{left:var(--line-x,0px);top:calc(var(--line-y,22px) - var(--line-h) / 2);width:calc(var(--p,4) * var(--line-w, 0px) / 4)}
+.mrow.is-js .mstop{position:absolute;top:0;left:var(--cx,0px);width:max-content;transform:translateX(-50%)}
+.mstop{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;text-align:center;text-decoration:none;color:inherit}
+.mstop .dot{width:var(--dot);height:var(--dot);border-radius:50%;background:var(--paper);border:4px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:21px;line-height:1;font-variant-numeric:lining-nums;transition:background-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mstop span{font-size:14px;font-weight:600;line-height:1.2}
+.mstop.is-done .dot{background:var(--ink);color:var(--paper)}
+.mstop.is-active .dot{background:var(--amber);color:var(--ink);transform:scale(1.12);box-shadow:0 0 0 6px rgba(212,146,15,.22)}
+.mstop.last.is-done .dot,.mstop.last.is-active .dot{background:var(--amber);color:var(--ink)}
+
+/* the strand: one quote request, spliced like RNA */
+.map-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 24px}
+.map-top h2{font-size:clamp(24px,2.4vw,34px);line-height:1.04;letter-spacing:-.018em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--body)}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3.5px solid var(--ink)}
+.legend .l-cut{border-style:dashed;border-color:var(--amber-ink);position:relative}
+.legend .l-cut::after{content:"";position:absolute;left:50%;top:50%;width:1.5px;height:19px;background:var(--amber-ink);transform:translate(-50%,-50%) rotate(45deg)}
+.legend .l-auto{background:var(--amber)}
+.legend .l-ask{background:var(--amber);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+
+.workline{--n:9;--dot:32px;--line-h:8px;position:relative;display:flex;align-items:flex-start;justify-content:space-between;margin-top:34px}
+.workline::before{content:"";position:absolute;left:calc(100% / var(--n) / 2);right:calc(100% / var(--n) / 2);top:calc(var(--dot) / 2 - var(--line-h) / 2);height:var(--line-h);border-radius:4px;background:var(--ink);transition:left .6s var(--ease),right .6s var(--ease)}
+.workline.is-js{display:block;height:var(--wl-h,64px)}
+.workline.is-js::before{left:var(--line-x,0px);right:auto;width:var(--line-w,0px);top:calc(var(--line-y,16px) - var(--line-h) / 2);transition:left .6s var(--ease),width .6s var(--ease)}
+.workline.is-js .wl{position:absolute;top:0;left:var(--cx,0px);width:max-content;max-width:none;flex:none;transform:translateX(-50%)}
+.wl{position:relative;z-index:2;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:9px;text-align:center;color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.wl.is-excised{display:none}
+.wl i{position:relative;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--paper);border:4px solid var(--ink);display:block;transition:background-color .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.wl span{font-size:11.5px;line-height:1.2;font-weight:600;max-width:9.5ch}
+.wl:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+
+/* splice junction: a small amber diamond where the line rejoined */
+.junction{position:absolute;z-index:3;left:0;top:16px;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:1.5px;background:var(--amber);box-shadow:0 0 0 2px var(--paper);opacity:0;transform:rotate(45deg) scale(.35);transition:opacity .3s var(--ease),transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.junction.is-on{opacity:1;transform:rotate(45deg) scale(1)}
+
+/* the ghost fragment that lifts out when a step is spliced out */
+.wl-ghost{position:fixed;z-index:60;pointer-events:none;display:grid;justify-items:center;gap:9px;text-align:center;color:var(--amber-ink)}
+.wl-ghost i{position:relative;display:block;width:32px;height:32px;border-radius:50%;border:3px dashed var(--amber-ink);background:var(--paper)}
+.wl-ghost i::after{content:"";position:absolute;left:50%;top:-5px;width:2px;height:36px;background:var(--amber-ink);transform:translateX(-50%) rotate(45deg)}
+.wl-ghost span{font-size:11.5px;font-weight:600;line-height:1.2;text-decoration:line-through;text-decoration-thickness:1.5px}
+
+/* the tray of spliced-out pieces */
+.excised{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--body);transition:opacity .35s var(--ease),visibility .35s}
+.excised b{font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-ink);white-space:nowrap}
+.excised ul{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.excised li{font-weight:600;font-size:13px;letter-spacing:.01em;color:var(--body);text-decoration:line-through;text-decoration-color:var(--amber-ink);text-decoration-thickness:1.5px}
+#wline[data-phase="0"] + .excised{opacity:0;visibility:hidden}
+
+/* automations light up at phase 3; the ask lights up at phase 4.
+   Default (no JS) is the finished state. */
+.wl--auto i,.wl--late i{background:var(--amber)}
+.wl--ask i{background:var(--amber);box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink);transition:background-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease)}
+#wline[data-phase="0"] .wl--auto i,#wline[data-phase="0"] .wl--late i,
+#wline[data-phase="1"] .wl--auto i,#wline[data-phase="1"] .wl--late i,
+#wline[data-phase="2"] .wl--auto i,#wline[data-phase="2"] .wl--late i{background:var(--paper)}
+#wline[data-phase="0"] .wl--ask i,
+#wline[data-phase="1"] .wl--ask i,
+#wline[data-phase="2"] .wl--ask i,
+#wline[data-phase="3"] .wl--ask i{background:var(--paper);box-shadow:none;border:4px solid var(--ink)}
+#wline[data-phase="4"] .wl--ask i{animation:askpulse 1.8s ease-in-out infinite}
+@keyframes askpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* evidence strip + close */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(26px,3vw,40px)}
+.stat{border-top:2px solid var(--ink);padding-top:18px}
+.stat .big{font-family:var(--display);font-size:clamp(52px,6.4vw,96px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.stat .cap{margin-top:10px;font-size:15px;line-height:1.4;color:var(--body);max-width:22ch}
+.src{margin-top:24px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:64ch}
+.src a{color:var(--ink)}
+.closing{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);--focus:var(--amber);padding-top:var(--sec);padding-bottom:clamp(104px,13vw,184px)}
+.closing h2{font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.028em;max-width:15ch}
+.closing .lede{color:var(--cream-dim);margin-top:24px;max-width:38ch}
+.closing .cta-row{margin-top:40px;display:grid;gap:16px;justify-items:start}
+.closing .btn{background:var(--paper);color:var(--ink)}
+.closing .btn.btn-amber{background:var(--amber);color:var(--ink)}
+.closing .btn.btn-amber:hover{background:var(--paper);color:var(--ink)}
+.closing .note{font-size:14px;color:var(--cream-dim)}
+.closing .wrap{position:relative;z-index:1}
+.closing-mark{position:absolute;bottom:0;right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));height:min(62vh,520px);width:auto;color:rgba(249,235,214,.08);pointer-events:none}
+
+/* phones: the sticky screen stays pinned under the header, condensed */
+@media (max-width:900px){
+  .c-hero{min-height:0;display:block;padding-top:48px;padding-bottom:72px}
+  .c-hero .cue{display:none}
+  .c-hero h1{font-size:clamp(38px,10.6vw,50px)}
+  .c-hero .mech{font-size:21px;line-height:1.35;margin-top:20px}
+  .c-hero .cta-row{margin-top:36px;flex-direction:column;align-items:flex-start;gap:22px}
+  .c-hero-mark{height:180px}
+  .scrolly{grid-template-columns:1fr;gap:0;padding-top:32px;padding-bottom:32px;background:var(--paper)}
+  .scrolly.stage-tint{background:var(--paper-2)}
+  .scrolly-sticky{top:var(--header-h);z-index:4;height:auto;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:15px var(--pad) 13px;background:var(--paper);border:0;box-shadow:none}
+  .stage-tint .scrolly-sticky{background:var(--paper-2)}
+  .scrolly-sticky::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--paper),rgba(249,235,214,0));pointer-events:none}
+  .stage-tint .scrolly-sticky::after{background:linear-gradient(var(--paper-2),rgba(242,225,194,0))}
+  .stage-kicker{display:none}
+  .stage-card,.stage-tint .stage-card{box-shadow:none;border:0;padding:0;background:transparent}
+  .stage-say{font-size:19px;min-height:0;margin-top:10px;line-height:1.22}
+  .stage-kicker{font-size:10px}
+  .stage-foot{margin-top:14px;padding-top:0;font-size:11.5px;border-top:0}
+  .step-panel{min-height:58vh;padding:40px 0 46px}
+  #msteps .step-panel:last-child,#wsteps .step-panel:last-child{min-height:46vh;padding-bottom:20px}
+  .step-panel .pn{font-size:26px}
+  .step-panel h2{font-size:clamp(30px,8.8vw,38px)}
+  .step-panel p{font-size:17.5px;line-height:1.65;max-width:36ch}
+  .step-panel .hint{margin-top:12px;font-size:13.5px}
+  html.js .step-panel{opacity:.35}
+  .mstop span{font-size:12px}
+  .mrow{--dot:34px;--line-h:8px}
+  .mstop .dot{border-width:3.5px;font-size:17px}
+  .workline{--dot:24px;--line-h:6px;margin-top:30px}
+  .wl i{border-width:3.5px}
+  .wl--cut i::after{height:28px;top:-4px}
+  .wl span{display:none}
+  .wl--ask i{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+  .legend{display:none}
+  .wl-ghost i{width:24px;height:24px;border-width:3px}
+  .wl-ghost i::after{height:28px;top:-4px}
+  .wl-ghost span{display:none}
+  .map-top h2{font-size:22px;line-height:1.1}
+  .junction{display:none}
+  .excised{margin-top:18px;padding-top:0;border-top:0;flex-direction:row;align-items:baseline;gap:6px 14px}
+  .excised ul{gap:4px 14px}
+  .excised + .stage-say{margin-top:20px}
+  .excised li{font-size:12.5px}
+  .excised b{font-size:9.5px;letter-spacing:.12em}
+  .stats{grid-template-columns:1fr;margin-top:32px;gap:0}
+  .stat{padding:24px 0;border-top-width:1px}
+  .stat:first-child{border-top:2px solid var(--ink);padding-top:20px}
+  .src{margin-top:28px}
+  .stat{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:12px}
+  .closing-mark{display:none}
+  .closing{padding-top:88px;padding-bottom:76px}
+  .closing h2{font-size:clamp(34px,9.6vw,46px)}
+  .closing .lede{font-size:18px;margin-top:18px}
+  .closing .cta-row{margin-top:32px}
+}
+@media (max-width:640px){
+  .closing-mark{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mfill,.wl i,.wl span,.mstop .dot,.step-panel{transition:none!important}
+  #wline[data-phase="4"] .wl--ask{animation:none}
+  .c-hero .cue i{animation:none}
+}
+</style>
+<link rel="stylesheet" href="assets/texture.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rail" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="u" viewBox="0 0 433 507"><path fill="currentColor" d="M0 0H118V289.5A98.5 98.5 0 0 0 315 289.5V0H433V290.5A216.5 216.5 0 0 1 0 290.5Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Underscored home">
+      <svg viewBox="0 0 433 507" width="22" height="26" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+      <span>Underscored</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/consulting" aria-current="page">Consulting</a>
+      <a href="/talvan">Talvan</a>
+      <a href="/training">Training</a>
+    </nav>
+    <a class="head-cta" href="https://cal.nateterrence.net/">Book a call</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="c-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-col">
+      <h1 id="hero-h">Stop paying for work that should not&nbsp;exist.</h1>
+      <p class="mech">Watch one workflow go through five steps. Scroll, and the line moves with you.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber" href="https://cal.nateterrence.net/"><span>Book a 30-minute call</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+        <a class="btn-link" href="#method"><span>Start the line</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <span class="cue" aria-hidden="true"><i></i>Scroll</span>
+  <svg class="c-hero-mark" viewBox="0 0 433 507" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+  <div class="c-hero-rule" aria-hidden="true"></div>
+</section>
+
+<!-- 2. The five steps: sticky screen, steps scroll past -->
+<section class="scrolly" id="method" aria-labelledby="method-h">
+  <div class="scrolly-sticky">
+    <div class="stage-card">
+      <p class="stage-kicker">Five steps</p>
+      <div class="mline">
+        <div class="mrow" id="mline" style="--p:4">
+          <span class="mfill" aria-hidden="true"></span>
+          <a class="mstop" href="#step-0" data-step="0"><span class="dot" aria-hidden="true">1</span><span>Question</span></a>
+          <a class="mstop" href="#step-1" data-step="1"><span class="dot" aria-hidden="true">2</span><span>Delete</span></a>
+          <a class="mstop" href="#step-2" data-step="2"><span class="dot" aria-hidden="true">3</span><span>Simplify</span></a>
+          <a class="mstop" href="#step-3" data-step="3"><span class="dot" aria-hidden="true">4</span><span>Accelerate</span></a>
+          <a class="mstop last" href="#step-4" data-step="4"><span class="dot" aria-hidden="true">5</span><span>Automate</span></a>
+        </div>
+      </div>
+      <p class="stage-say" id="msay" aria-live="polite">Automate only what remains. Last, never first.</p>
+      <div class="stage-foot"><span>Elon Musk&rsquo;s method, as reported by Walter Isaacson</span><span class="count" id="mcount">05 / 05</span></div>
+    </div>
+  </div>
+
+  <div class="scrolly-steps" id="msteps">
+    <article class="step-panel" id="step-0" data-step="0">
+      <span class="pn" aria-hidden="true">01</span>
+      <h2>Question</h2>
+      <p>Who asked for this step? A step with no owner is a candidate for deletion.</p>
+      <p class="hint">The line stays on screen. Keep scrolling.</p>
+    </article>
+    <article class="step-panel" id="step-1" data-step="1">
+      <span class="pn" aria-hidden="true">02</span>
+      <h2>Delete</h2>
+      <p>Remove the step. Adding it back is easy. Deleting it is what people avoid.</p>
+    </article>
+    <article class="step-panel" id="step-2" data-step="2">
+      <span class="pn" aria-hidden="true">03</span>
+      <h2>Simplify</h2>
+      <p>Make the remaining steps simpler. Do not simplify a step that should be deleted.</p>
+    </article>
+    <article class="step-panel" id="step-3" data-step="3">
+      <span class="pn" aria-hidden="true">04</span>
+      <h2>Accelerate</h2>
+      <p>Make the remaining steps faster. Only after the first three steps.</p>
+    </article>
+    <article class="step-panel" id="step-4" data-step="4">
+      <span class="pn" aria-hidden="true">05</span>
+      <h2>Automate</h2>
+      <p>Automate only what remains. Automating a step that should be deleted is the most expensive error in this work.</p>
+      <p class="hint">Next: watch one real workflow go through the same five steps.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3. One workflow moves through the steps as you scroll -->
+<section class="scrolly stage-tint" id="map" aria-labelledby="map-h">
+  <div class="scrolly-sticky">
+    <div class="stage-card">
+      <div class="map-top">
+        <h2 id="map-h">One quote request. One line.</h2>
+        <ul class="legend" aria-label="Map key">
+          <li><i></i>Stays</li>
+          <li><i class="l-cut"></i>Removed</li>
+          <li><i class="l-auto"></i>Automate</li>
+          <li><i class="l-ask"></i>Asks</li>
+        </ul>
+      </div>
+      <div class="workline" id="wline" style="--n:6" role="list" aria-label="One quote request, step by step">
+        <button class="wl" type="button" data-phase="0" role="listitem"><i aria-hidden="true"></i><span>Enquiry</span></button>
+        <button class="wl" type="button" data-phase="0" role="listitem"><i aria-hidden="true"></i><span>Read</span></button>
+        <button class="wl wl--cut is-excised" type="button" data-phase="1" role="listitem"><i aria-hidden="true"></i><span>Copy</span></button>
+        <button class="wl wl--cut is-excised" type="button" data-phase="1" role="listitem"><i aria-hidden="true"></i><span>Retype</span></button>
+        <button class="wl wl--ask" type="button" data-phase="4" role="listitem"><i aria-hidden="true"></i><span>Take the job?</span></button>
+        <button class="wl wl--late" type="button" data-phase="2" role="listitem"><i aria-hidden="true"></i><span>Calendars</span></button>
+        <button class="wl wl--auto" type="button" data-phase="3" role="listitem"><i aria-hidden="true"></i><span>Price</span></button>
+        <button class="wl wl--auto" type="button" data-phase="3" role="listitem"><i aria-hidden="true"></i><span>Send</span></button>
+        <button class="wl wl--cut is-excised" type="button" data-phase="1" role="listitem"><i aria-hidden="true"></i><span>Report</span></button>
+      </div>
+      <div class="excised" id="excised">
+        <b>Removed</b>
+        <ul><li>Copy</li><li>Retype</li><li>Report</li></ul>
+      </div>
+      <p class="stage-say" id="wsay" aria-live="polite">Three steps are gone. The line closes the gap. Your team decides the ask.</p>
+      <div class="stage-foot"><span>Invented workflow, not a client&rsquo;s</span><span class="count" id="wcount">05 / 05</span></div>
+    </div>
+  </div>
+
+  <div class="scrolly-steps" id="wsteps">
+    <article class="step-panel" data-phase="0" id="phase-0">
+      <span class="pn" aria-hidden="true">01</span>
+      <h2>It starts as nine stops.</h2>
+      <p>One quote request, as it runs today: nine steps from enquiry to sent quote.</p>
+      <p class="hint">Scroll to watch the line change. Tap a stop to jump to its change.</p>
+    </article>
+    <article class="step-panel" data-phase="1" id="phase-1">
+      <span class="pn" aria-hidden="true">02</span>
+      <h2>Three steps are cut out.</h2>
+      <p>Copy, retype, report. The line closes the gap and joins back up without them.</p>
+    </article>
+    <article class="step-panel" data-phase="2" id="phase-2">
+      <span class="pn" aria-hidden="true">03</span>
+      <h2>What survives gets simpler.</h2>
+      <p>The shorter line is checked, merged and shortened. Nothing is built yet.</p>
+    </article>
+    <article class="step-panel" data-phase="3" id="phase-3">
+      <span class="pn" aria-hidden="true">04</span>
+      <h2>Three stops turn amber.</h2>
+      <p>Calendars, pricing and sending. Predictable steps run on their own.</p>
+    </article>
+    <article class="step-panel" data-phase="4" id="phase-4">
+      <span class="pn" aria-hidden="true">05</span>
+      <h2>One stop still asks your team.</h2>
+      <p>Take the job or not. The system shows what it found, and waits.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 4. Evidence -->
+<section id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <div class="plate" aria-hidden="true"></div>
+    <h2 id="evidence-h" style="max-width:18ch">Automation moved the work. It did not remove&nbsp;it.</h2>
+    <div class="stats">
+      <div class="stat"><div class="big">43 h</div><p class="cap">a week reading agent output</p></div>
+      <div class="stat"><div class="big">22%</div><p class="cap">of AI sessions spent checking</p></div>
+      <div class="stat"><div class="big">~80%</div><p class="cap">of a session waits on a person</p></div>
+    </div>
+    <p class="src">Source: <a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a>, The Anthropic Institute, October 2026. A software firm, not a services business. The pattern carries over. The numbers do not.</p>
+  </div>
+</section>
+
+<!-- 5. Close -->
+<section class="closing" aria-labelledby="close-h">
+  <div class="wrap">
+    <h2 id="close-h">Bring one workflow that costs your team&nbsp;time.</h2>
+    <p class="lede">The call takes 30 minutes and costs nothing. We start the map on the call. You keep it.</p>
+    <div class="cta-row">
+      <a class="btn btn-amber" href="https://cal.nateterrence.net/"><span>Book a 30-minute call</span><svg aria-hidden="true" focusable="false"><use href="#arr"/></svg></a>
+      <p class="note">Queensland, Australia.</p>
+    </div>
+  </div>
+  <svg class="closing-mark" viewBox="0 0 433 507" aria-hidden="true" focusable="false"><use href="#u"/></svg>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <img src="assets/underscored-lockup-cream.png" alt="Underscored" width="149" height="160" loading="lazy">
+    <div class="foot-meta">
+      <p><b>Underscored Pty Ltd</b><br>ACN 704 764 018 &middot; ABN 56 704 764 018<br>Queensland, Australia</p>
+      <p>Corporate workflow consulting, Talvan software and technical training.</p>
+      <p>Talvan is a registered business name of Underscored Pty Ltd.</p>
+    </div>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/site.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  // ---------- 1. The five steps ----------
+  var mline = document.getElementById('mline');
+  var msay = document.getElementById('msay');
+  var mcount = document.getElementById('mcount');
+  var mstops = [].slice.call(mline.querySelectorAll('.mstop'));
+  var msteps = [].slice.call(document.querySelectorAll('#msteps .step-panel'));
+  var MSAY = [
+    'Who owns this step?',
+    'Remove it. No owner, no step.',
+    'Simplify what is left.',
+    'Make it faster.',
+    'Automate only what remains.'
+  ];
+
+  var mrow = document.getElementById('mline');
+
+  function layoutMethod(){
+    if (!mrow) return;
+    var W = mrow.clientWidth;
+    if (!W) return;
+    mrow.classList.add('is-js');
+    var dot = parseFloat(getComputedStyle(mrow).getPropertyValue('--dot')) || 44;
+    var n = mstops.length;
+    var maxH = dot;
+    mstops.forEach(function(el, j){
+      var cx = dot / 2 + (W - dot) * (j / Math.max(1, n - 1));
+      el.style.setProperty('--cx', cx.toFixed(2) + 'px');
+      maxH = Math.max(maxH, el.offsetHeight);
+    });
+    mrow.style.setProperty('--line-x', (dot / 2) + 'px');
+    mrow.style.setProperty('--line-w', Math.max(0, W - dot) + 'px');
+    mrow.style.setProperty('--line-y', (dot / 2) + 'px');
+    mrow.style.setProperty('--ml-h', maxH + 'px');
+  }
+
+  function setStep(i){
+    mline.style.setProperty('--p', i);
+    mstops.forEach(function(s, j){
+      s.classList.toggle('is-done', j < i);
+      s.classList.toggle('is-active', j === i);
+      if (j === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+    });
+    msteps.forEach(function(p, j){ p.classList.toggle('is-active', j === i); });
+    if (msay) msay.textContent = MSAY[i];
+    if (mcount) mcount.textContent = ('0' + (i + 1)) + ' / 05';
+  }
+
+  // ---------- 2. The workflow strand, spliced on scroll ----------
+  var wline = document.getElementById('wline');
+  var wsay = document.getElementById('wsay');
+  var wcount = document.getElementById('wcount');
+  var wsteps = [].slice.call(document.querySelectorAll('#wsteps .step-panel'));
+  var WL_ALL = [].slice.call(wline.querySelectorAll('.wl'));
+  var WSAY = [
+    'One quote request, as it runs today: nine stops.',
+    'Three steps are removed. The line closes the gap.',
+    'The shorter line is simplified and sped up. Nothing is built yet.',
+    'Three predictable stops now run on their own.',
+    'The line stops at one ask. Your team decides.'
+  ];
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var currentPhase = -1;
+  var junctions = [];
+
+  function dotSize(){
+    var v = parseFloat(getComputedStyle(wline).getPropertyValue('--dot'));
+    return v || 32;
+  }
+
+  function layoutStops(){
+    wline.classList.add('is-js');
+    var W = wline.clientWidth;
+    if (!W) return;
+    var vis = WL_ALL.filter(function(el){ return !el.classList.contains('is-excised'); });
+    var dot = dotSize();
+    var n = vis.length;
+    vis.forEach(function(el, i){
+      var cx = dot / 2 + (W - dot) * (i / Math.max(1, n - 1));
+      el.style.setProperty('--cx', cx.toFixed(2) + 'px');
+    });
+    wline.style.setProperty('--line-x', (dot / 2) + 'px');
+    wline.style.setProperty('--line-w', Math.max(0, W - dot) + 'px');
+    wline.style.setProperty('--line-y', (dot / 2) + 'px');
+    var maxH = dot;
+    vis.forEach(function(el){ maxH = Math.max(maxH, el.offsetHeight); });
+    wline.style.setProperty('--wl-h', maxH + 'px');
+  }
+
+  function layoutJunctions(){
+    junctions.forEach(function(j){ if (j.parentNode) j.parentNode.removeChild(j); });
+    junctions = [];
+    if (currentPhase < 1) return;
+    var vis = WL_ALL.filter(function(el){ return !el.classList.contains('is-excised'); });
+    var dot = dotSize();
+    var cxs = vis.map(function(el){ return parseFloat(el.style.getPropertyValue('--cx')) || 0; });
+    for (var k = 0; k < vis.length - 1; k++){
+      var ia = WL_ALL.indexOf(vis[k]), ib = WL_ALL.indexOf(vis[k + 1]);
+      if (ib - ia > 1){
+        var j = document.createElement('span');
+        j.className = 'junction';
+        j.style.left = ((cxs[k] + cxs[k + 1]) / 2).toFixed(2) + 'px';
+        j.style.top = (dot / 2) + 'px';
+        wline.appendChild(j);
+        junctions.push(j);
+        (function(el){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('is-on'); }); }); })(j);
+      }
+    }
+  }
+
+  function setPhase(i, animate){
+    if (i === currentPhase) return;
+    var prev = currentPhase;
+    currentPhase = i;
+    var cut = i >= 1;
+
+    var before = WL_ALL.map(function(el){ return el.getBoundingClientRect(); });
+
+    WL_ALL.forEach(function(el){
+      if (el.classList.contains('wl--cut')) el.classList.toggle('is-excised', cut);
+    });
+    wline.style.setProperty('--n', cut ? 6 : 9);
+    wline.setAttribute('data-phase', i);
+    layoutStops();
+
+    var after = WL_ALL.map(function(el){ return el.getBoundingClientRect(); });
+
+    if (animate !== false && prev !== -1 && !reduceMotion){
+      WL_ALL.forEach(function(el, idx){
+        var gone = el.classList.contains('is-excised');
+        if (gone && cut && before[idx] && before[idx].width > 0){
+          // the fragment that was cut out drifts up and fades
+          var b = before[idx];
+          var g = document.createElement('div');
+          g.className = 'wl-ghost';
+          g.innerHTML = el.innerHTML;
+          g.style.left = b.left + 'px';
+          g.style.top = b.top + 'px';
+          g.style.width = b.width + 'px';
+          document.body.appendChild(g);
+          if (g.animate){
+            var a = g.animate([
+              { opacity: 1, transform: 'translateY(0) scale(1)' },
+              { opacity: 0, transform: 'translateY(-30px) scale(.78)' }
+            ], { duration: 720, easing: 'cubic-bezier(.16,1,.3,1)' });
+            a.onfinish = function(){ g.remove(); };
+            a.oncancel = function(){ g.remove(); };
+          } else { g.remove(); }
+        } else if (!gone && before[idx] && before[idx].width > 0 && el.animate){
+          // surviving stops slide into their new place on the line
+          var dx = before[idx].left - after[idx].left;
+          if (Math.abs(dx) > 1){
+            var half = el.offsetWidth / 2;
+            el.animate([
+              { transform: 'translateX(' + (dx - half) + 'px)' },
+              { transform: 'translateX(' + (-half) + 'px)' }
+            ], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+          }
+        }
+      });
+    }
+
+    wsteps.forEach(function(p, j){ p.classList.toggle('is-active', j === i); });
+    if (wsay) wsay.textContent = WSAY[i];
+    if (wcount) wcount.textContent = ('0' + (i + 1)) + ' / 05';
+    layoutJunctions();
+  }
+
+  window.addEventListener('resize', function(){ layoutMethod(); layoutStops(); layoutJunctions(); });
+  window.addEventListener('load', function(){ layoutMethod(); layoutStops(); layoutJunctions(); });
+  layoutMethod();
+
+  // ---------- scroll spy: whichever panel crosses the middle wins ----------
+  var io;
+  if ('IntersectionObserver' in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        if (t.dataset.step !== undefined) setStep(+t.dataset.step);
+        else if (t.dataset.phase !== undefined) setPhase(+t.dataset.phase);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+    msteps.forEach(function(p){ io.observe(p); });
+    wsteps.forEach(function(p){ io.observe(p); });
+    setStep(0);
+    setPhase(0);
+  }
+
+  // clicking a station on the sticky screen jumps to that panel
+  mstops.forEach(function(s){
+    s.addEventListener('click', function(e){
+      var i = +s.dataset.step;
+      e.preventDefault();
+      setStep(i);
+      msteps[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+  WL_ALL.forEach(function(s){
+    s.addEventListener('click', function(){
+      var i = +s.dataset.phase;
+      setPhase(i);
+      wsteps[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

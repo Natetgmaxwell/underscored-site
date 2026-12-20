@@ -1,0 +1,648 @@
+/* ============================================================================
+   underscored.au — depth & texture layer, v2
+   ----------------------------------------------------------------------------
+   Additive only. Load it AFTER assets/site.css and after the page's inline
+   <style> (the same place site.css is loaded, plus this file last).
+   No JavaScript, no external requests: every texture is an inline SVG data URI.
+
+   PALETTE IS UNCHANGED. Every colour here is one of the ten measured tokens
+   (#F9EBD6 paper, #F2E1C2 paper-2, #060505 ink, #17140F ink-2, #3D362D body,
+   #5F564A muted, #D4920F amber, #6E4A00 amber-ink, cream-dim, rule-on-ink)
+   or an rgba() of its exact channel values. No new hues, no white/black.
+
+   ----------------------------------------------------------------------------
+   THE LAYERS, AND WHAT EACH ONE IS FOR
+
+   1. PAPER GRAIN — body::before
+      A fixed, full-viewport overlay of fine fractal noise (200px tile) in
+      near-black, multiplied over the page at low opacity. It touches the cream
+      and the amber, and it is what stops the paper from reading as a flat
+      screen fill. Kept deliberately fine and faint: a 3.5% grain on a coarse
+      tile read as a screen door on retina panels, so this runs at about 2%
+      average darkening on a 200px tile. (Per the 2026-11-07 / 2026-11-11 notes.)
+
+   2. ONE LIGHT FOR THE PAGE — body
+      A single fixed background field: a warm amber wash from the top right, a
+      second smaller warm pool bottom right, a paper-2 shade top left and a low
+      ink vignette into the corners. background-attachment: fixed means it
+      never seams under the sticky header or between sections. This is the
+      "lit from one side" layer; it only shows on the cream sections (ink,
+      amber and tint surfaces sit on top with their own light).
+
+   3. INK SURFACES — .hero, .t-hero, .statement:has(blockquote), .ink, .close,
+      .closing, .site-foot
+      (only the home statement is ink; consulting's .statement is a cream section
+      with no blockquote, so it is left alone)
+      Each ink panel gets: a warm amber glow from the top-right corner, a low
+      cream glow from bottom-left, a 1px cream inner top highlight line that
+      fades over 28px, a cream-tinted film grain (screen blend, very low alpha,
+      since a multiply grain vanishes on near-black), and deep shadows (inset
+      top highlight, faint inset bottom edge, and an outer drop shadow that
+      lets the panel sit over the next cream section).
+
+   4. PAPER SURFACES — .tint, .practices, .division (cream)
+      Tint sections are lit from the top right with paper and shaded toward
+      amber-ink at the bottom left with inset hairlines; cream sections get the
+      same idea much fainter. This is the blurred-colour-blob layer from
+      2026-10-25, reduced to two soft radials so it never competes with text.
+
+   5. HERO U GLOW — .hero::before, .closing::before, .close::before, marks
+      A large soft amber halo sits behind the hero U (and the closing U), plus
+      a tight drop-shadow glow on the mark itself. Painted on ::before so it is
+      under the SVG mark, clipped by the section's overflow.
+
+   6. BUTTONS — .btn, .btn-amber, .head-cta, .rail
+      Raised plates: 1px inner top highlight, darker bottom bevel, a crisp
+      ink edge (amber plate) or ink drop edge (ink plate), and two-layer soft
+      shadow. Hover lifts 2px and deepens the shadow; :active presses back
+      down. Background and text colours are untouched, so contrast and the
+      existing hover states stay exactly as they were.
+
+   7. PAPER PANELS — .p-card, .track, .fig, .flow, .week, .disc-body.gets > div, .sheet
+      Paper-on-paper depth: a warm paper-2 shade in the top corner, a soft
+      paper highlight, a 1px warm edge where the element had none, and a
+      layered shadow (tight contact shadow + long diffuse one). Cards lift a
+      few pixels on hover; the instruments (.flow, .week) stay put.
+
+   8. ENGRAVED GUILLOCHE — footer strip, statement rosette, amber-band weave
+      A hand-built woven-line tile (260x48 SVG, six interlaced waves) used as a
+      top strip on the footer and a faint watermark in the amber band; a
+      rotated-ellipse rosette (420px SVG) as a watermark on the ink statement.
+      Used three times only, always masked and at 10–26% opacity.
+
+   9. AMBER BAND — .band, .algo .is-last, .hero-rule
+      The accent field is lit (paper highlight top-right, amber-ink shade
+      bottom-left), carries the engraved weave at the bottom right, and has an
+      inset top highlight and grounded bottom shadow. Step 5's ink plate gets
+      the ink-surface treatment so it reads as an object on the amber.
+
+   10. CHROME — .site-head, .site-foot, .plate, heading letterpress
+       Header gets a shade gradient and a soft shadow so it floats over the
+       page; the footer gets a 2px amber hairline fading at the edges and an
+       engraved top strip; plates get a contact shadow; display headings get a
+       1px flat text-shadow (paper under ink on light, ink under cream on dark)
+       for a letterpress edge.
+
+   ----------------------------------------------------------------------------
+   SCOPING NOTES (two places the same class means two different things)
+   - .statement is ink on the home page (it holds a blockquote) and a CREAM
+     section on consulting.html. Ink styling is therefore scoped to
+     .statement:has(blockquote); consulting's statement is left untouched.
+   - .gets is a section on the newer home page but the offer's card grid on
+     consulting.html. Card styling is scoped to .disc-body.gets > div.
+   - If you rename or restructure those sections, update these two selectors.
+
+   IF IT FEELS BUSY, CUT IN THIS ORDER
+   1. The statement rosette (.statement:has(blockquote)::after) — the most
+      decorative layer.
+   2. The amber-band weave (.band::after) — keep the footer strip.
+   3. The ink film grain (var(--tx-grain-light) in layer 3) — the glows and
+      highlight lines carry the ink depth on their own.
+   4. The .p-card / .track hover box-shadows — keep the flat at-rest state.
+   Do not cut: the body grain, the fixed light, or the hero glow — those three
+   are what Nathan asked for.
+   TUNING: if the paper grain still reads as screen-door on a retina display,
+   lower body::before opacity from .07 to .05; if it disappears on a matte
+   monitor, raise it to .09. Nothing else needs touching.
+
+   ACCESSIBILITY
+   - No text colour, link colour, selection colour or focus colour is changed.
+   - Every gradient/shadow sits under text at low alpha (≤ .18 on light text
+     grounds, ≤ .16 on ink), so ink-on-paper and paper-on-ink contrast stays
+     well above WCAG AA; muted captions on tint stay above 4.5:1.
+   - :focus-visible outlines (3px, ink on light / amber on ink) are untouched.
+   - All transforms (hover lifts, button press) are inside
+     @media (prefers-reduced-motion: no-preference); site.css's reduce rule
+     still removes every transition/animation.
+   - @media (prefers-contrast: more) and print strip the grain and watermarks.
+   - No layout is changed except .track / .disc-body.gets > div gaining internal
+     padding and a 1px warm border; all sizing is border-box and the demo was
+     checked at 1440 and 390 with no horizontal overflow.
+   ========================================================================== */
+
+:root{
+  /* exact channel splits of the existing tokens, for rgba() use */
+  --tx-paper-rgb:249,235,214;      /* #F9EBD6 */
+  --tx-paper2-rgb:242,225,194;     /* #F2E1C2 */
+  --tx-ink-rgb:6,5,5;              /* #060505 */
+  --tx-ink2-rgb:23,20,15;          /* #17140F */
+  --tx-amber-rgb:212,146,15;       /* #D4920F */
+  --tx-amberink-rgb:110,74,0;      /* #6E4A00 */
+
+  /* inline SVG textures (data URIs — no network requests) */
+  --tx-grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'200'%20height%3D'200'%3E%3Cfilter%20id%3D'n'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.82'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.5%200'/%3E%3C/filter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'/%3E%3C/svg%3E");
+  --tx-grain-light:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'200'%20height%3D'200'%3E%3Cfilter%20id%3D'n'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.82'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'/%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%20.976%200%200%200%200%20.922%200%200%200%200%20.839%200%200%200%20.07%200'/%3E%3C/filter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'/%3E%3C/svg%3E");
+  --tx-engrave-ink:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'260'%20height%3D'48'%20viewBox%3D'0%200%20260%2048'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23060505'%20stroke-width%3D'.7'%3E%3Cpath%20d%3D'M0%2024%20Q32.5%200%2065%2024%20T130%2024%20T195%2024%20T260%2024'/%3E%3Cpath%20d%3D'M0%2024%20Q32.5%2048%2065%2024%20T130%2024%20T195%2024%20T260%2024'/%3E%3Cpath%20d%3D'M0%2013%20Q32.5%203%2065%2013%20T130%2013%20T195%2013%20T260%2013'/%3E%3Cpath%20d%3D'M0%2013%20Q32.5%2023%2065%2013%20T130%2013%20T195%2013%20T260%2013'/%3E%3Cpath%20d%3D'M0%2035%20Q32.5%2025%2065%2035%20T130%2035%20T195%2035%20T260%2035'/%3E%3Cpath%20d%3D'M0%2035%20Q32.5%2045%2065%2035%20T130%2035%20T195%2035%20T260%2035'/%3E%3Cpath%20d%3D'M0%2024%20H260'/%3E%3C/g%3E%3C/svg%3E");
+  --tx-engrave-cream:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'260'%20height%3D'48'%20viewBox%3D'0%200%20260%2048'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23F9EBD6'%20stroke-width%3D'.7'%3E%3Cpath%20d%3D'M0%2024%20Q32.5%200%2065%2024%20T130%2024%20T195%2024%20T260%2024'/%3E%3Cpath%20d%3D'M0%2024%20Q32.5%2048%2065%2024%20T130%2024%20T195%2024%20T260%2024'/%3E%3Cpath%20d%3D'M0%2013%20Q32.5%203%2065%2013%20T130%2013%20T195%2013%20T260%2013'/%3E%3Cpath%20d%3D'M0%2013%20Q32.5%2023%2065%2013%20T130%2013%20T195%2013%20T260%2013'/%3E%3Cpath%20d%3D'M0%2035%20Q32.5%2025%2065%2035%20T130%2035%20T195%2035%20T260%2035'/%3E%3Cpath%20d%3D'M0%2035%20Q32.5%2045%2065%2035%20T130%2035%20T195%2035%20T260%2035'/%3E%3Cpath%20d%3D'M0%2024%20H260'/%3E%3C/g%3E%3C/svg%3E");
+  --tx-rosette-cream:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'420'%20height%3D'420'%20viewBox%3D'0%200%20420%20420'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23F9EBD6'%20stroke-width%3D'.75'%20stroke-opacity%3D'.9'%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(0%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(15%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(30%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(45%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(60%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(75%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(90%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(105%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(120%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(135%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(150%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'190'%20ry%3D'72'%20transform%3D'rotate(165%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(7.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(22.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(37.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(52.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(67.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(82.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(97.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(112.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(127.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(142.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(157.5%20210%20210)'/%3E%3Cellipse%20cx%3D'210'%20cy%3D'210'%20rx%3D'150'%20ry%3D'52'%20transform%3D'rotate(172.5%20210%20210)'/%3E%3Ccircle%20cx%3D'210'%20cy%3D'210'%20r%3D'188'/%3E%3Ccircle%20cx%3D'210'%20cy%3D'210'%20r%3D'168'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   1. PAPER GRAIN — fixed over the viewport, multiply, fine and faint
+   ========================================================================== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  background-image:var(--tx-grain);
+  background-size:200px 200px;
+  background-repeat:repeat;
+  opacity:.07;
+  mix-blend-mode:multiply;
+}
+
+/* ==========================================================================
+   2. ONE FIXED LIGHT FOR THE WHOLE PAGE
+   Painted on body with background-attachment:fixed, so there is no seam
+   under the sticky header and the light stays put while the page scrolls.
+   ========================================================================== */
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1000px 720px at 84% -10%, rgba(var(--tx-amber-rgb),.09), rgba(var(--tx-amber-rgb),0) 62%),
+    radial-gradient(820px 600px at 88% 112%, rgba(var(--tx-amber-rgb),.06), rgba(var(--tx-amber-rgb),0) 60%),
+    radial-gradient(900px 640px at 2% -6%, rgba(var(--tx-paper2-rgb),.65), rgba(var(--tx-paper2-rgb),0) 64%),
+    radial-gradient(140% 110% at 50% 42%, rgba(var(--tx-ink-rgb),0) 56%, rgba(var(--tx-ink-rgb),.06) 100%);
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+
+/* ==========================================================================
+   3. INK SURFACES — warm glow, inner highlight line, film grain, deep shadow
+   ========================================================================== */
+.hero,
+.t-hero,
+.statement:has(blockquote),
+.ink,
+.close,
+.closing,
+.site-foot{
+  position:relative;
+  background-color:var(--ink);
+  background-image:
+    var(--tx-grain-light),
+    radial-gradient(115% 95% at 88% -10%, rgba(var(--tx-amber-rgb),.20), rgba(var(--tx-amber-rgb),.055) 34%, rgba(var(--tx-amber-rgb),0) 62%),
+    radial-gradient(90% 80% at -4% 108%, rgba(var(--tx-paper-rgb),.07), rgba(var(--tx-paper-rgb),0) 62%),
+    linear-gradient(180deg, rgba(var(--tx-paper-rgb),.16) 0 1px, rgba(var(--tx-paper-rgb),.05) 1px, rgba(var(--tx-paper-rgb),0) 28px);
+  background-size:200px 200px,100% 100%,100% 100%,100% 100%;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat;
+  background-blend-mode:screen,normal,normal,normal;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.14),
+    inset 0 -1px 0 rgba(var(--tx-paper-rgb),.05),
+    0 28px 48px -36px rgba(var(--tx-ink-rgb),.62);
+}
+
+/* the ink close / statement get a slightly deeper bottom edge */
+.statement:has(blockquote),.close,.closing{
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.14),
+    inset 0 -80px 110px -90px rgba(var(--tx-ink-rgb),1),
+    0 28px 48px -36px rgba(var(--tx-ink-rgb),.62);
+}
+
+/* ==========================================================================
+   4. PAPER SURFACES — lit from the top right, shaded at the bottom left
+   ========================================================================== */
+.tint{
+  background-color:var(--paper-2);
+  background-image:
+    radial-gradient(92% 72% at 86% -2%, rgba(var(--tx-paper-rgb),.85), rgba(var(--tx-paper-rgb),0) 62%),
+    radial-gradient(78% 60% at 2% 104%, rgba(var(--tx-amberink-rgb),.06), rgba(var(--tx-amberink-rgb),0) 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.65),
+    inset 0 -1px 0 rgba(var(--tx-ink-rgb),.07),
+    0 18px 30px -30px rgba(var(--tx-ink-rgb),.25);
+}
+.practices,
+.division:not(.ink):not(.tint){
+  background-image:
+    radial-gradient(70% 60% at 94% -6%, rgba(var(--tx-amber-rgb),.07), rgba(var(--tx-amber-rgb),0) 62%),
+    radial-gradient(60% 55% at -2% 104%, rgba(var(--tx-paper2-rgb),.7), rgba(var(--tx-paper2-rgb),0) 66%);
+}
+
+/* ==========================================================================
+   5. HERO / CLOSE U GLOW — soft amber halo painted behind the mark
+   ========================================================================== */
+.hero,
+.closing,
+.close{ isolation:isolate; }
+
+.hero::before,
+.closing::before,
+.close::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:max(var(--pad),calc((100vw - var(--maxw))/2 + var(--pad)));
+  bottom:-16%;
+  width:min(74vh,660px);
+  max-width:88vw;
+  aspect-ratio:1;
+  transform:translateX(34%);
+  border-radius:50%;
+  background:radial-gradient(closest-side, rgba(var(--tx-amber-rgb),.32), rgba(var(--tx-amber-rgb),.11) 40%, rgba(var(--tx-amber-rgb),0) 72%);
+  filter:blur(6px);
+  pointer-events:none;
+}
+.hero-mark,
+.closing-mark,
+.close-mark{
+  filter:drop-shadow(0 0 42px rgba(var(--tx-amber-rgb),.34)) drop-shadow(0 20px 30px rgba(var(--tx-ink-rgb),.7));
+}
+
+/* ==========================================================================
+   6. BUTTONS — raised plates with a crisp highlight edge and hover lift
+   ========================================================================== */
+.btn{
+  position:relative;
+  transition:background-color .2s var(--ease),color .2s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.18),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.55),
+    0 1px 0 rgba(var(--tx-ink-rgb),.9),
+    0 6px 12px -8px rgba(var(--tx-ink-rgb),.55),
+    0 22px 36px -20px rgba(var(--tx-ink-rgb),.5);
+}
+/* paper plates that sit on ink sections get a warm halo instead */
+.ink .btn:not(.btn-amber),
+.close .btn:not(.btn-amber),
+.closing .btn:not(.btn-amber){
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.9),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.14),
+    0 0 0 1px rgba(var(--tx-paper-rgb),.35),
+    0 12px 24px -12px rgba(var(--tx-ink-rgb),.95),
+    0 0 28px -4px rgba(var(--tx-amber-rgb),.22);
+}
+/* the primary amber plate */
+.btn.btn-amber{
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.32), rgba(var(--tx-paper-rgb),.06) 42%, rgba(var(--tx-amberink-rgb),.10) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.7),
+    inset 0 -2px 0 rgba(var(--tx-amberink-rgb),.38),
+    0 0 0 1px rgba(var(--tx-ink-rgb),.92),
+    0 2px 0 rgba(var(--tx-ink-rgb),.92),
+    0 8px 16px -8px rgba(var(--tx-amberink-rgb),.55),
+    0 24px 38px -20px rgba(var(--tx-ink-rgb),.45);
+}
+.btn:hover{
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.22),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.55),
+    0 2px 0 rgba(var(--tx-ink-rgb),.9),
+    0 12px 22px -10px rgba(var(--tx-ink-rgb),.6),
+    0 30px 46px -24px rgba(var(--tx-ink-rgb),.5);
+}
+.btn.btn-amber:hover{
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.18), rgba(var(--tx-paper-rgb),0) 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.45),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.4),
+    0 0 0 1px rgba(var(--tx-ink-rgb),.95),
+    0 3px 0 rgba(var(--tx-ink-rgb),.95),
+    0 14px 24px -10px rgba(var(--tx-ink-rgb),.5),
+    0 30px 46px -22px rgba(var(--tx-ink-rgb),.45);
+}
+.btn:active{
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.10),
+    inset 0 2px 4px rgba(var(--tx-ink-rgb),.6),
+    0 1px 0 rgba(var(--tx-ink-rgb),.9),
+    0 3px 8px -5px rgba(var(--tx-ink-rgb),.5);
+}
+.btn.btn-amber:active{
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.3),
+    inset 0 2px 4px rgba(var(--tx-amberink-rgb),.4),
+    0 1px 0 rgba(var(--tx-ink-rgb),.95),
+    0 4px 10px -6px rgba(var(--tx-ink-rgb),.45);
+}
+
+/* header amber plate */
+.head-cta{
+  transition:background-color .2s var(--ease),color .2s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.28), rgba(var(--tx-paper-rgb),0) 46%, rgba(var(--tx-amberink-rgb),.12));
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.55),
+    inset 0 -2px 0 rgba(var(--tx-amberink-rgb),.32),
+    0 0 0 1px rgba(var(--tx-ink-rgb),.9),
+    0 2px 0 rgba(var(--tx-ink-rgb),.9),
+    0 8px 16px -8px rgba(var(--tx-amberink-rgb),.55);
+}
+.head-cta:hover{
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.15), rgba(var(--tx-paper-rgb),0) 46%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.18),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.5),
+    0 2px 0 rgba(var(--tx-ink-rgb),.95),
+    0 12px 22px -10px rgba(var(--tx-ink-rgb),.55);
+}
+.head-cta:active{
+  box-shadow:
+    inset 0 2px 4px rgba(var(--tx-amberink-rgb),.4),
+    0 1px 0 rgba(var(--tx-ink-rgb),.95),
+    0 3px 8px -5px rgba(var(--tx-ink-rgb),.5);
+}
+
+/* the reading rail gets a soft amber halo */
+.rail{ box-shadow:0 0 12px rgba(var(--tx-amber-rgb),.55); }
+
+/* ==========================================================================
+   7. PAPER PANELS — soft shadow, warm 1px edge, hover lift
+   ========================================================================== */
+
+/* practices cards */
+.p-card{
+  position:relative;
+  background-image:radial-gradient(120% 90% at 100% 0%, rgba(var(--tx-amber-rgb),.06), rgba(var(--tx-amber-rgb),0) 58%);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),color .2s var(--ease);
+}
+.p-card:hover{
+  box-shadow:
+    0 2px 0 rgba(var(--tx-amber-rgb),.7),
+    0 24px 36px -26px rgba(var(--tx-ink-rgb),.55);
+}
+
+/* training tracks: a paper sheet with an inked top rule */
+.track{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(115% 85% at 100% 0%, rgba(var(--tx-paper2-rgb),.95), rgba(var(--tx-paper2-rgb),0) 62%),
+    linear-gradient(180deg, rgba(var(--tx-paper2-rgb),.4), rgba(var(--tx-paper2-rgb),0) 34%);
+  padding:clamp(22px,2.2vw,28px) clamp(18px,2.2vw,28px) clamp(20px,2.2vw,26px);
+  border-left:1px solid rgba(var(--tx-ink-rgb),.11);
+  border-right:1px solid rgba(var(--tx-ink-rgb),.11);
+  border-bottom:1px solid rgba(var(--tx-ink-rgb),.11);
+  box-shadow:
+    0 1px 0 rgba(var(--tx-paper-rgb),.9),
+    0 16px 30px -22px rgba(var(--tx-ink-rgb),.45),
+    0 42px 60px -46px rgba(var(--tx-ink-rgb),.4);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.track:hover{
+  box-shadow:
+    0 1px 0 rgba(var(--tx-paper-rgb),.9),
+    0 22px 36px -24px rgba(var(--tx-ink-rgb),.5),
+    0 50px 66px -48px rgba(var(--tx-ink-rgb),.42);
+}
+
+/* evidence figures: a soft paper highlight under the ink rule */
+.fig{
+  background-image:radial-gradient(120% 100% at 0% 0%, rgba(var(--tx-paper-rgb),.85), rgba(var(--tx-paper-rgb),0) 62%);
+  box-shadow:inset 0 1px 0 rgba(var(--tx-paper-rgb),.55);
+}
+
+/* instruments on cream: 2px ink frame stays, depth is shadow + shade */
+.flow,
+.week{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(115% 95% at 100% 0%, rgba(var(--tx-paper2-rgb),.92), rgba(var(--tx-paper2-rgb),0) 60%),
+    linear-gradient(180deg, rgba(var(--tx-paper2-rgb),.38), rgba(var(--tx-paper2-rgb),0) 34%);
+  box-shadow:
+    0 1px 0 rgba(var(--tx-ink-rgb),.1),
+    0 12px 22px -14px rgba(var(--tx-ink-rgb),.42),
+    0 38px 58px -42px rgba(var(--tx-ink-rgb),.45);
+}
+
+/* offer panels once disclosed */
+.disc-body.gets > div{
+  padding:20px 22px 22px;
+  background-color:var(--paper);
+  background-image:radial-gradient(120% 90% at 0% 0%, rgba(var(--tx-paper2-rgb),.9), rgba(var(--tx-paper2-rgb),0) 60%);
+  border:1px solid rgba(var(--tx-ink-rgb),.12);
+  box-shadow:
+    0 1px 0 rgba(var(--tx-paper-rgb),.9),
+    0 14px 26px -20px rgba(var(--tx-ink-rgb),.42);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.disc-body.gets > div:hover{
+  box-shadow:
+    0 1px 0 rgba(var(--tx-paper-rgb),.9),
+    0 20px 34px -22px rgba(var(--tx-ink-rgb),.48);
+}
+
+/* what the system shows when it stops (inside ink) */
+.sheet{
+  background-image:radial-gradient(110% 110% at 100% 0%, rgba(var(--tx-amber-rgb),.16), rgba(var(--tx-amber-rgb),0) 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.12),
+    0 30px 50px -34px rgba(var(--tx-ink-rgb),1);
+}
+
+/* step cells: light from above on cream */
+.day .step{
+  background-image:radial-gradient(120% 100% at 0% 0%, rgba(var(--tx-paper2-rgb),.7), rgba(var(--tx-paper2-rgb),0) 60%);
+}
+/* training "what it is not" columns on ink: light from above on ink */
+.nots div{
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.06), rgba(var(--tx-paper-rgb),0) 65%);
+  box-shadow:inset 0 1px 0 rgba(var(--tx-paper-rgb),.08);
+}
+
+/* stepper: selected step reads as a raised ink plate */
+.stage[aria-pressed="true"]{
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.18),
+    inset 0 -2px 0 rgba(var(--tx-ink-rgb),.5),
+    0 12px 22px -14px rgba(var(--tx-ink-rgb),.6);
+}
+.band .algo .is-last{
+  background-image:radial-gradient(120% 110% at 85% 0%, rgba(var(--tx-amber-rgb),.22), rgba(var(--tx-amber-rgb),0) 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.16),
+    inset 0 0 0 1px rgba(var(--tx-paper-rgb),.05),
+    0 2px 0 rgba(var(--tx-ink-rgb),.5),
+    0 18px 28px -18px rgba(var(--tx-ink-rgb),.6);
+}
+
+/* ==========================================================================
+   8. ENGRAVED GUILLOCHE — sparing decorative bands / watermarks
+   ========================================================================== */
+
+/* amber band watermark: woven lines fading out to the left */
+.band{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.band::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:-2%;
+  bottom:-8%;
+  width:min(58vw,620px);
+  height:clamp(120px,16vw,210px);
+  background:var(--tx-engrave-ink) repeat-x right bottom / auto 100%;
+  opacity:.14;
+  -webkit-mask-image:linear-gradient(90deg, rgba(6,5,5,0) 0%, rgba(6,5,5,1) 55%, rgba(6,5,5,1) 100%);
+  mask-image:linear-gradient(90deg, rgba(6,5,5,0) 0%, rgba(6,5,5,1) 55%, rgba(6,5,5,1) 100%);
+  pointer-events:none;
+}
+.band .wrap{ position:relative; z-index:1; }
+
+/* statement watermark: guilloche rosette on the right */
+.statement:has(blockquote){
+  position:relative;
+  overflow:hidden;
+}
+.statement:has(blockquote) .wrap{ position:relative; z-index:1; }
+.statement:has(blockquote)::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:50%;
+  right:max(-150px,calc((100vw - var(--maxw))/2 - 60px));
+  width:clamp(260px,38vw,500px);
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  background:var(--tx-rosette-cream) center / contain no-repeat;
+  opacity:.11;
+  -webkit-mask-image:radial-gradient(closest-side, rgba(6,5,5,1) 55%, rgba(6,5,5,0) 100%);
+  mask-image:radial-gradient(closest-side, rgba(6,5,5,1) 55%, rgba(6,5,5,0) 100%);
+  pointer-events:none;
+}
+
+/* footer: engraved strip along the top edge, fading downwards */
+.site-foot{
+  overflow:hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.14),
+    inset 0 90px 120px -110px rgba(var(--tx-amber-rgb),.14),
+    0 -20px 40px -34px rgba(var(--tx-ink-rgb),.6);
+}
+.site-foot .wrap{ position:relative; z-index:1; }
+.site-foot::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:0;
+  right:0;
+  top:0;
+  height:56px;
+  background:var(--tx-engrave-cream) repeat-x center top / auto 56px;
+  opacity:.26;
+  -webkit-mask-image:linear-gradient(180deg, rgba(6,5,5,1), rgba(6,5,5,0));
+  mask-image:linear-gradient(180deg, rgba(6,5,5,1), rgba(6,5,5,0));
+  pointer-events:none;
+}
+.site-foot::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:0;
+  right:0;
+  top:0;
+  height:2px;
+  background:linear-gradient(90deg, rgba(var(--tx-amber-rgb),0), rgba(var(--tx-amber-rgb),.85) 18%, rgba(var(--tx-amber-rgb),.85) 82%, rgba(var(--tx-amber-rgb),0));
+  pointer-events:none;
+}
+.foot-grid img{
+  filter:drop-shadow(0 0 26px rgba(var(--tx-amber-rgb),.16));
+}
+
+/* ==========================================================================
+   9. AMBER BAND — lit, textured, grounded
+   ========================================================================== */
+.band{
+  background-color:var(--amber);
+  background-image:
+    radial-gradient(85% 120% at 88% -12%, rgba(var(--tx-paper-rgb),.46), rgba(var(--tx-paper-rgb),0) 58%),
+    radial-gradient(90% 100% at 0% 112%, rgba(var(--tx-amberink-rgb),.16), rgba(var(--tx-amberink-rgb),0) 62%);
+  background-repeat:no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(var(--tx-paper-rgb),.6),
+    inset 0 2px 0 rgba(var(--tx-amberink-rgb),.2),
+    inset 0 -36px 54px -38px rgba(var(--tx-amberink-rgb),.38),
+    0 26px 40px -30px rgba(var(--tx-ink-rgb),.42);
+}
+
+/* home hero's 8px amber underscore */
+.hero-rule{
+  background-image:
+    linear-gradient(180deg, rgba(var(--tx-paper-rgb),.42) 0 1px, rgba(var(--tx-paper-rgb),0) 1px),
+    linear-gradient(90deg, rgba(var(--tx-amber-rgb),.82), rgba(var(--tx-amber-rgb),0) 34%, rgba(var(--tx-amber-rgb),0) 66%, rgba(var(--tx-amber-rgb),.82));
+  box-shadow:0 -1px 0 rgba(var(--tx-ink-rgb),.4), 0 10px 22px -8px rgba(var(--tx-amber-rgb),.5);
+}
+
+/* ==========================================================================
+   10. CHROME — header, plates, letterpress headings
+   ========================================================================== */
+.site-head{
+  background-color:rgba(var(--tx-paper-rgb),.94);
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper2-rgb),.75), rgba(var(--tx-paper2-rgb),0) 100%);
+  box-shadow:
+    0 1px 0 rgba(var(--tx-ink-rgb),.09),
+    0 12px 26px -18px rgba(var(--tx-ink-rgb),.38);
+}
+
+.plate{
+  box-shadow:0 3px 10px -5px rgba(var(--tx-ink-rgb),.55);
+}
+.ink .plate,
+.t-hero .plate{
+  background-image:linear-gradient(180deg, rgba(var(--tx-paper-rgb),.96), rgba(var(--tx-paper2-rgb),.9));
+  box-shadow:
+    inset 0 -1px 0 rgba(var(--tx-ink-rgb),.14),
+    0 4px 14px -6px rgba(var(--tx-ink-rgb),.85);
+}
+
+/* 1px flat letterpress edge on display headings */
+h1,h2,.claim{ text-shadow:0 1px 0 rgba(var(--tx-paper-rgb),.5); }
+.hero h1,
+.t-hero h1,
+.statement blockquote,
+.ink h2,
+.close h2,
+.closing h2{ text-shadow:0 1px 0 rgba(var(--tx-ink-rgb),.6); }
+
+/* ==========================================================================
+   MOTION — lifts only where motion is welcome
+   ========================================================================== */
+@media (prefers-reduced-motion:no-preference){
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(1px); }
+  .head-cta:hover{ transform:translateY(-1px); }
+  .head-cta:active{ transform:translateY(1px); }
+  .p-card:hover{ transform:translateY(-3px); }
+  .track:hover{ transform:translateY(-3px); }
+  .disc-body.gets > div:hover{ transform:translateY(-3px); }
+}
+
+/* ==========================================================================
+   MOBILE (390px) — keep decoration clipped and quiet
+   ========================================================================== */
+@media (max-width:640px){
+  .hero::before,
+  .closing::before,
+  .close::before{ width:min(64vh,420px); bottom:-10%; }
+  .band::after{ width:86vw; height:132px; opacity:.11; }
+  .statement:has(blockquote)::after{ right:-120px; width:280px; opacity:.08; }
+  .site-foot::before{ height:44px; background-size:auto 44px; }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY / PRINT
+   ========================================================================== */
+@media (prefers-contrast:more){
+  body::before,
+  .band::after,
+  .statement:has(blockquote)::after,
+  .site-foot::before{ display:none; }
+  .hero::before,
+  .closing::before,
+  .close::before{ opacity:.5; }
+}
+@media print{
+  body::before,
+  .band::after,
+  .statement:has(blockquote)::after,
+  .site-foot::before,
+  .site-foot::after{ display:none; }
+  body{ background:var(--paper); }
+  .hero,.t-hero,.statement:has(blockquote),.ink,.close,.closing,.site-foot{ box-shadow:none; }
+}
