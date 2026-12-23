@@ -209,6 +209,51 @@ html.js .step-panel.is-active{opacity:1}
   #wline[data-phase="4"] .wl--ask{animation:none}
   .c-hero .cue i{animation:none}
 }
+
+/* what you walk away with */
+.wa{background:var(--paper-2)}
+.wa-grid{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(24px,4vw,64px);align-items:center}
+.wa-copy h2{max-width:12ch}
+.wa-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--body);max-width:34ch;margin-top:20px}
+.wa-benefit{font-family:var(--display);font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-.015em;margin-top:22px;max-width:18ch}
+.wa-path{list-style:none;margin:clamp(24px,3vw,38px) 0 0;padding:0;counter-reset:path}
+.wa-path li{counter-increment:path;display:grid;grid-template-columns:36px 1fr;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-size:16px;line-height:1.45;color:var(--body)}
+.wa-path li::before{content:counter(path,decimal-leading-zero);font-family:var(--display);font-size:26px;line-height:1;color:var(--amber-ink)}
+.wa-path b{display:block;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:2px}
+.wa-art{position:relative;background:var(--paper-deep);border:1px solid var(--rule);padding:clamp(16px,2vw,28px);box-shadow:inset 0 0 0 1px rgba(255,253,248,.35)}
+.receipt{max-width:none;width:100%;margin:0 auto;background:#FFFDF8;color:#221E18;padding:26px 24px 0;font-family:var(--mono);font-size:12px;line-height:1.55;border:1px solid rgba(27,24,20,.14);border-radius:3px;box-shadow:0 18px 34px -18px rgba(27,24,20,.45),0 2px 5px rgba(27,24,20,.08);position:relative}
+.r-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#6E6354}
+.r-tag{background:var(--amber);color:var(--ink);padding:3px 7px;font-size:8px;letter-spacing:.12em}
+.r-title{font-family:var(--sans);font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.015em;color:#15130F;margin:12px 0 4px}
+.r-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;line-height:1.4;font-weight:700;color:#221E18;border-bottom:1.5px solid #24201A;padding-bottom:10px}
+.r-ident{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:12px 0 2px;font-size:11.5px;line-height:1.45}
+.r-ident span{display:block;font-size:8px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#8A7F6D;margin-bottom:2px}
+.r-block{margin-top:14px}
+.r-label{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8A7F6D;border-bottom:1px dashed #C9BEA9;padding-bottom:4px;margin-bottom:6px}
+.r-big{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1.5px solid #24201A;border-bottom:1.5px solid #24201A;padding:11px 0 10px}
+.r-big .num{font-family:var(--sans);font-weight:800;font-size:36px;line-height:.95;letter-spacing:-.025em;color:#15130F}
+.r-big .sub{font-size:11px;line-height:1.35;color:#5F564A;text-align:right;max-width:14ch}
+.r-rows{margin-top:6px}
+.r-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;line-height:1.6;padding:2px 0}
+.r-row span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-ba-row{display:flex;justify-content:space-between;gap:14px;font-size:11.5px;line-height:1.55;padding:2px 0}
+.r-ba-row span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-did{display:flex;gap:7px;font-size:11.5px;line-height:1.5;padding:2px 0;color:#3D362D}
+.r-did span:first-child{color:var(--amber-ink);font-weight:700;flex:none}
+.r-stub{position:relative;display:flex;align-items:center;gap:14px;border-top:1.5px dashed #BFB39E;margin:16px -24px 0;padding:15px 24px 17px}
+.r-stub::before,.r-stub::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--paper-deep);box-shadow:inset 0 0 0 1px rgba(27,24,20,.10)}
+.r-stub::before{left:-9px}
+.r-stub::after{right:-9px}
+.r-qr{width:52px;height:52px;border:1px solid #D9CEBB;background:#fff;display:grid;place-items:center;font-size:7px;line-height:1.1;letter-spacing:.08em;text-transform:uppercase;flex:none;text-align:center}
+.r-foot{font-size:9px;line-height:1.5;letter-spacing:.03em;color:#5F564A}
+.r-foot b{color:#15130F}
+.wa-example{font-size:11.5px;line-height:1.4;color:var(--muted);margin:12px auto 0;max-width:436px;text-align:center}
+.wa-note{margin-top:clamp(24px,3vw,36px);padding-top:16px;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--body);max-width:60ch}
+@media (max-width:980px){
+  .wa-grid{grid-template-columns:1fr;gap:28px}
+  .wa-copy h2{max-width:16ch}
+  .wa-art{padding:20px}
+}
 </style>
 <link rel="stylesheet" href="assets/texture.css">
 </head>
@@ -383,7 +428,72 @@ html.js .step-panel.is-active{opacity:1}
   </div>
 </section>
 
-<!-- 5. Close -->
+<!-- 5. What you walk away with -->
+<section class="wa" id="walkaway" aria-labelledby="walkaway-h">
+  <div class="wrap">
+    <div class="plate" aria-hidden="true"></div>
+    <div class="wa-grid">
+      <div class="wa-copy">
+        <h2 id="walkaway-h">You walk away with the&nbsp;receipt.</h2>
+        <p class="wa-lede">One workflow, running in your tools. One receipt that shows what changed, what it saved, and what it cost.</p>
+        <p class="wa-benefit">25 h 18 m back in 22 days.</p>
+        <ol class="wa-path">
+          <li><div><b>Bring one workflow.</b> Start on the call. You keep the map.</div></li>
+          <li><div><b>We build it.</b> One workflow, running in your tools.</div></li>
+          <li><div><b>You keep it.</b> The work, the one page and the receipt.</div></li>
+        </ol>
+      </div>
+      <div class="wa-art">
+        <div class="receipt" role="img" aria-label="Example Outcome Receipt for a new client onboarding workflow. Time per client fell from 52 minutes to 6 minutes. Value after costs A$1,634.27. Fee as quoted.">
+          <div class="r-top"><span>Underscored</span><span class="r-tag">Example</span></div>
+          <div class="r-title">Outcome Receipt</div>
+          <div class="r-meta"><span>No. US-2026-0042</span><span>Dated 22 Dec 2026</span></div>
+          <div class="r-ident">
+            <div><span>Client</span>Example firm</div>
+            <div><span>Work</span>New client onboarding</div>
+          </div>
+          <div class="r-block">
+            <div class="r-label">Value after costs</div>
+            <div class="r-big"><span class="num">A$1,634.27</span><span class="sub">25 h 18 m back in 22 days.</span></div>
+          </div>
+          <div class="r-rows">
+            <div class="r-row"><span>Time per client</span><span>52 min → 6 min</span></div>
+            <div class="r-row"><span>Value at your rate</span><span>A$1,644.50</span></div>
+            <div class="r-row"><span>Cost to run</span><span>A$10.23</span></div>
+            <div class="r-row"><span>Fee</span><span>As quoted</span></div>
+            <div class="r-row"><span>Jobs logged</span><span>33</span></div>
+            <div class="r-row"><span>Starting point</span><span>Signed 1 Dec</span></div>
+          </div>
+          <div class="r-block">
+            <div class="r-label">Before and after</div>
+            <div class="r-ba-row"><span>First reply</span><span>9 h 10 m → 6 min</span></div>
+            <div class="r-ba-row"><span>Days to finish a file</span><span>11.4 → 4.2</span></div>
+            <div class="r-ba-row"><span>Files with a problem</span><span>26% → 3%</span></div>
+          </div>
+          <div class="r-block">
+            <div class="r-label">What the agent did</div>
+            <div class="r-did"><span>✓</span><span>Read 33 new enquiries</span></div>
+            <div class="r-did"><span>✓</span><span>Drafted 33 onboarding packs for you</span></div>
+            <div class="r-did"><span>✓</span><span>Chased missing files on day 3, 7 and 12</span></div>
+          </div>
+          <div class="r-block">
+            <div class="r-label">What the agent did not do</div>
+            <div class="r-did"><span>✕</span><span>Did not email clients without your approval</span></div>
+            <div class="r-did"><span>✕</span><span>Did not quote fees or agree prices</span></div>
+          </div>
+          <div class="r-stub">
+            <div class="r-qr">QR<br>live</div>
+            <div class="r-foot"><b>Scan to open the live receipt.</b><br>Your numbers. Your logs. Yours to keep.</div>
+          </div>
+        </div>
+        <p class="wa-example">Example only. Your receipt uses your own numbers from your logs.</p>
+      </div>
+    </div>
+    <p class="wa-note">The receipt is the proof. The workflow is yours.</p>
+  </div>
+</section>
+
+<!-- 6. Close -->
 <section class="closing" aria-labelledby="close-h">
   <div class="wrap">
     <h2 id="close-h">Bring one workflow that costs your team&nbsp;time.</h2>
