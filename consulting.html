@@ -216,6 +216,8 @@ html.js .step-panel.is-active{opacity:1}
 .wa-copy h2{max-width:12ch}
 .wa-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--body);max-width:34ch;margin-top:20px}
 .wa-benefit{font-family:var(--display);font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-.015em;margin-top:22px;max-width:18ch}
+.wa-value{font-size:15.5px;line-height:1.5;color:var(--body);margin-top:14px;max-width:34ch}
+.wa-value b{color:var(--ink);font-weight:700}
 .wa-path{list-style:none;margin:clamp(24px,3vw,38px) 0 0;padding:0;counter-reset:path}
 .wa-path li{counter-increment:path;display:grid;grid-template-columns:36px 1fr;gap:14px;border-top:1px solid var(--rule);padding:14px 0;font-size:16px;line-height:1.45;color:var(--body)}
 .wa-path li::before{content:counter(path,decimal-leading-zero);font-family:var(--display);font-size:26px;line-height:1;color:var(--amber-ink)}
@@ -233,6 +235,7 @@ html.js .step-panel.is-active{opacity:1}
 .r-big{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1.5px solid #24201A;border-bottom:1.5px solid #24201A;padding:11px 0 10px}
 .r-big .num{font-family:var(--sans);font-weight:800;font-size:36px;line-height:.95;letter-spacing:-.025em;color:#15130F}
 .r-big .sub{font-size:11px;line-height:1.35;color:#5F564A;text-align:right;max-width:14ch}
+.r-meaning{font-family:var(--sans);font-size:11px;line-height:1.45;color:#3D362D;margin:8px 0 0}
 .r-rows{margin-top:6px}
 .r-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;line-height:1.6;padding:2px 0}
 .r-row span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -435,8 +438,9 @@ html.js .step-panel.is-active{opacity:1}
     <div class="wa-grid">
       <div class="wa-copy">
         <h2 id="walkaway-h">You walk away with the&nbsp;receipt.</h2>
-        <p class="wa-lede">One workflow, running in your tools. One receipt that shows what changed, what it saved, and what it cost.</p>
-        <p class="wa-benefit">25 h 18 m back in 22 days.</p>
+        <p class="wa-lede">One workflow, running in your tools. One receipt that shows the paid admin time it gave back, what that time is worth, and what it cost.</p>
+        <p class="wa-benefit">25 h 18 m of admin work you no longer pay for.</p>
+        <p class="wa-value"><b>You do not pay for those hours again.</b> The same time goes back to your team. They can spend it on customers, new offers, or the decisions that need a person. If you would have hired for this work, you do not need to.</p>
         <ol class="wa-path">
           <li><div><b>Bring one workflow.</b> Start on the call. You keep the map.</div></li>
           <li><div><b>We build it.</b> One workflow, running in your tools.</div></li>
@@ -444,7 +448,7 @@ html.js .step-panel.is-active{opacity:1}
         </ol>
       </div>
       <div class="wa-art">
-        <div class="receipt" role="img" aria-label="Example Outcome Receipt for a new client onboarding workflow. Time per client fell from 52 minutes to 6 minutes. Value after costs A$1,634.27. Fee as quoted.">
+        <div class="receipt" role="img" aria-label="Example Outcome Receipt for a new client onboarding workflow. Time per client fell from 52 minutes to 6 minutes. 25 hours 18 minutes of paid admin time saved. Payroll value A$1,644.50. Value after costs A$1,634.27. Fee as quoted.">
           <div class="r-top"><span>Underscored</span><span class="r-tag">Example</span></div>
           <div class="r-title">Outcome Receipt</div>
           <div class="r-meta"><span>No. US-2026-0042</span><span>Dated 22 Dec 2026</span></div>
@@ -454,11 +458,13 @@ html.js .step-panel.is-active{opacity:1}
           </div>
           <div class="r-block">
             <div class="r-label">Value after costs</div>
-            <div class="r-big"><span class="num">A$1,634.27</span><span class="sub">25 h 18 m back in 22 days.</span></div>
+            <div class="r-big"><span class="num">A$1,634.27</span><span class="sub">25 h 18 m of paid admin time back.</span></div>
+            <p class="r-meaning">This is paid admin time your team no longer spends. They can use it for customers, new offers and decisions that need a person.</p>
           </div>
           <div class="r-rows">
             <div class="r-row"><span>Time per client</span><span>52 min → 6 min</span></div>
-            <div class="r-row"><span>Value at your rate</span><span>A$1,644.50</span></div>
+            <div class="r-row"><span>Time saved</span><span>25 h 18 m</span></div>
+            <div class="r-row"><span>Paid time at your rate</span><span>A$1,644.50</span></div>
             <div class="r-row"><span>Cost to run</span><span>A$10.23</span></div>
             <div class="r-row"><span>Fee</span><span>As quoted</span></div>
             <div class="r-row"><span>Jobs logged</span><span>33</span></div>
