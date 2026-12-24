@@ -214,9 +214,14 @@ html.js .step-panel.is-active{opacity:1}
 .ev-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amber-ink);margin:0 0 10px}
 .ev-head h2{max-width:18ch}
 .ev-story{display:grid;grid-template-columns:minmax(0,216px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(30px,4vw,52px)}
-.ev-week{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;width:100%}
-.ev-week i{aspect-ratio:1;border:1px solid var(--rule);background:transparent}
+.ev-week{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:3px;width:100%;outline:none}
+.ev-week i{aspect-ratio:1;border:1px solid var(--rule);background:transparent;transition:background .15s,transform .15s}
 .ev-week i.on{background:var(--amber);border-color:var(--amber)}
+.ev-week i.on:hover{background:var(--ink);transform:scale(1.22)}
+.ev-week:focus-visible{box-shadow:0 0 0 3px var(--amber);border-radius:2px}
+.ev-tip{position:absolute;left:0;top:calc(100% + 12px);width:max-content;max-width:236px;background:var(--ink);color:var(--paper);padding:12px 14px;font-family:var(--sans);font-size:13px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:5}
+.ev-tip b{display:block;color:var(--amber);font-size:12px;letter-spacing:.04em;margin-bottom:3px}
+.ev-week:hover .ev-tip,.ev-week:focus .ev-tip{opacity:1;transform:translateY(0)}
 .ev-lines{display:grid;gap:10px}
 .ev-line{font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin:0;color:var(--body)}
 .ev-line b{font-family:var(--display);font-weight:700;color:var(--ink);margin-right:8px;font-variant-numeric:lining-nums}
@@ -441,10 +446,10 @@ html.js .step-panel.is-active{opacity:1}
     <div class="plate" aria-hidden="true"></div>
     <div class="ev-head">
       <p class="ev-kicker">The new admin</p>
-      <h2 id="evidence-h">AI writes faster. Your team checks more.</h2>
+      <h2 id="evidence-h">The work moved. It did not leave.</h2>
     </div>
     <div class="ev-story">
-      <div class="ev-week" role="img" aria-label="43 of 48 hour blocks filled: 43 hours a week reading agent output." aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ev-week" role="img" tabindex="0" aria-label="43 of 48 hour blocks filled: 43 hours a week reading agent output. More than one full work week."><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><span class="ev-tip" aria-hidden="true"><b>43 hours a week.</b>More than one full work week reading what the agent wrote.</span></div>
       <div class="ev-lines">
         <p class="ev-line"><b>43 h</b> a week go to reading agent output.</p>
         <p class="ev-line"><b>22%</b> of AI sessions go to checking.</p>
