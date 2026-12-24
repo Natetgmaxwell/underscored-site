@@ -210,6 +210,31 @@ html.js .step-panel.is-active{opacity:1}
   .c-hero .cue i{animation:none}
 }
 
+/* evidence story */
+.ev-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,60px);align-items:end}
+.ev-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amber-ink);margin:0 0 10px}
+.ev-head h2{max-width:16ch}
+.ev-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--body);max-width:28ch;margin:0}
+.ev-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(32px,4vw,56px);padding-top:20px}
+.ev-track::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--ink)}
+.ev-step{position:relative;padding-top:26px}
+.ev-step::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--amber);border:2px solid var(--ink)}
+.ev-step .ev-k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.ev-step .big{font-family:var(--display);font-size:clamp(54px,7vw,104px);line-height:.85;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.ev-step .cap{font-size:15px;line-height:1.4;color:var(--body);max-width:20ch;margin-top:12px}
+.ev-meaning{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);margin-top:clamp(34px,4vw,52px);border-top:2px solid var(--ink);padding-top:18px}
+.ev-meaning b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber-ink);margin-bottom:5px}
+.ev-meaning p{font-family:var(--display);font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.015em;margin:0;color:var(--ink);max-width:22ch}
+.ev-src{margin-top:24px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:64ch}
+.ev-src a{color:var(--ink)}
+@media (max-width:900px){
+  .ev-head{grid-template-columns:1fr;gap:14px}
+  .ev-track{grid-template-columns:1fr;gap:0;padding-top:0}
+  .ev-track::before{display:none}
+  .ev-step{padding:22px 0 0;border-top:1px solid var(--rule)}
+  .ev-step::before{display:none}
+  .ev-meaning{grid-template-columns:1fr;gap:16px}
+}
 /* what you walk away with */
 .wa{background:var(--paper-2)}
 .wa-grid{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -421,13 +446,35 @@ html.js .step-panel.is-active{opacity:1}
 <section id="evidence" aria-labelledby="evidence-h">
   <div class="wrap">
     <div class="plate" aria-hidden="true"></div>
-    <h2 id="evidence-h" style="max-width:18ch">Automation moved the work. It did not remove&nbsp;it.</h2>
-    <div class="stats">
-      <div class="stat"><div class="big">43 h</div><p class="cap">a week reading agent output</p></div>
-      <div class="stat"><div class="big">22%</div><p class="cap">of AI sessions spent checking</p></div>
-      <div class="stat"><div class="big">~80%</div><p class="cap">of a session waits on a person</p></div>
+    <div class="ev-head">
+      <div>
+        <p class="ev-kicker">The new admin</p>
+        <h2 id="evidence-h">AI writes faster. Your team checks more.</h2>
+      </div>
+      <p class="ev-lede">The typing got faster. The checking became the job.</p>
     </div>
-    <p class="src">Source: <a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a>, The Anthropic Institute, October 2026. A software firm, not a services business. The pattern carries over. The numbers do not.</p>
+    <div class="ev-track" role="img" aria-label="A three-step line: 43 hours a week reading agent output; 22% of AI sessions spent checking; about 80% of a session waits on a person.">
+      <div class="ev-step">
+        <p class="ev-k">Read</p>
+        <div class="big">43 h</div>
+        <p class="cap">Each week, a team reads what the agent wrote.</p>
+      </div>
+      <div class="ev-step">
+        <p class="ev-k">Check</p>
+        <div class="big">22%</div>
+        <p class="cap">About 1 in 5 AI sessions is spent checking.</p>
+      </div>
+      <div class="ev-step">
+        <p class="ev-k">Wait</p>
+        <div class="big">~80%</div>
+        <p class="cap">Most of every session waits for a person.</p>
+      </div>
+    </div>
+    <div class="ev-meaning">
+      <div><b>For your team</b><p>A faster draft does not help if someone checks every line.</p></div>
+      <div><b>For Underscored</b><p>We start with one workflow, reduce the checking, and prove the hours on a receipt.</p></div>
+    </div>
+    <p class="ev-src">Source: <a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a>, The Anthropic Institute, October 2026. A software firm, not a services business. The pattern carries over. The numbers do not carry over.</p>
   </div>
 </section>
 
